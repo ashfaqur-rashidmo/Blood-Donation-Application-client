@@ -4,6 +4,7 @@ import HowItWorks from "@/components/HomePage/HowItWorks";
 import UrgentRequests from "@/components/HomePage/UrgentRequests";
 import Features from "@/components/HomePage/Features";
 import DonorCTA from "@/components/HomePage/DonorCTA";
+import Contact from "@/components/HomePage/Contact";
 
 const Page = () => {
   return (
@@ -14,6 +15,7 @@ const Page = () => {
       <UrgentRequests />
       <Features />
       <DonorCTA />
+      <Contact />
     </main>
   );
 };
