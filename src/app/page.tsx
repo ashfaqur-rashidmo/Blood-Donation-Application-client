@@ -1,6 +1,7 @@
 import Hero from "@/components/HomePage/Hero";
 import Statistics from "@/components/HomePage/Statistics";
 import HowItWorks from "@/components/HomePage/HowItWorks";
+import UrgentRequests from "@/components/HomePage/UrgentRequests";
 
 const Page = () => {
   return (
@@ -8,6 +9,7 @@ const Page = () => {
       <Hero />
       <Statistics />
       <HowItWorks />
+      <UrgentRequests />
     </main>
   );
 };
