@@ -3,6 +3,7 @@ import Statistics from "@/components/HomePage/Statistics";
 import HowItWorks from "@/components/HomePage/HowItWorks";
 import UrgentRequests from "@/components/HomePage/UrgentRequests";
 import Features from "@/components/HomePage/Features";
+import DonorCTA from "@/components/HomePage/DonorCTA";
 
 const Page = () => {
   return (
@@ -12,6 +13,7 @@ const Page = () => {
       <HowItWorks />
       <UrgentRequests />
       <Features />
+      <DonorCTA />
     </main>
   );
 };
