@@ -2,6 +2,9 @@
 
 import { useRef, useState } from "react";
 import { districts } from "@/data/bd-locations";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -57,6 +60,10 @@ export default function RegisterForm() {
   const [district, setDistrict] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const router = useRouter();
+
+const [upazila, setUpazila] = useState("");
+const [loading, setLoading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const onAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,6 +72,68 @@ export default function RegisterForm() {
     // TODO: upload to ImageBB and keep the returned URL instead of a local preview.
     setAvatar(URL.createObjectURL(file));
   };
+
+
+  const handleRegister = async (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+
+  const formData = new FormData(event.currentTarget);
+
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const bloodGroup = String(formData.get("bloodGroup") || "");
+  const password = String(formData.get("password") || "");
+  const confirmPassword = String(
+    formData.get("confirm_password") || ""
+  );
+
+  if (!name || !email || !bloodGroup || !district || !upazila) {
+    toast.error("Please complete all required fields.");
+    return;
+  }
+
+  if (password.length < 8) {
+    toast.error("Password must contain at least 8 characters.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    toast.error("Passwords do not match.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    // Step 1: Upload avatar to ImageBB if a file was selected.
+    // Implement this using your ImageBB upload API.
+    let imageUrl: string | undefined;
+
+    // Step 2: Register user with Better Auth.
+    const { data, error } = await authClient.signUp.email({
+      email,
+      password,
+      name,
+      image: imageUrl,
+      callbackURL: "/dashboard",
+    });
+
+    if (error) {
+      toast.error(error.message || "Registration failed.");
+      return;
+    }
+
+    toast.success("Account created successfully!");
+
+    router.push("/dashboard");
+    router.refresh();
+  } catch (error) {
+    console.error("Registration error:", error);
+    toast.error("Something went wrong. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <section className="w-full bg-white py-16">
@@ -80,7 +149,7 @@ export default function RegisterForm() {
 
           <form
             className="mt-8 rounded-xl border border-line bg-white p-6 sm:p-10"
-            onSubmit={(event) => event.preventDefault()}
+            onSubmit={handleRegister}
           >
             {/* Avatar */}
             <div className="flex items-center gap-4">
@@ -219,12 +288,13 @@ export default function RegisterForm() {
               <label className={`${labelClass} sm:col-span-2`}>
                 Upazila
                 <span className="relative block">
-                  <select
-                    name="upazila"
-                    defaultValue=""
-                    disabled={!district}
-                    className={`${fieldClass} appearance-none pr-9 disabled:cursor-not-allowed disabled:opacity-60`}
-                  >
+                 <select
+  name="upazila"
+  value={upazila}
+  onChange={(event) => setUpazila(event.target.value)}
+  disabled={!district}
+  className={`${fieldClass} appearance-none pr-9 disabled:cursor-not-allowed disabled:opacity-60`}
+>
                     <option value="" disabled>
                       Select upazila
                     </option>
@@ -289,12 +359,13 @@ export default function RegisterForm() {
                 Your email is kept private and never shown in public donor
                 searches.
               </p>
-              <button
-                type="submit"
-                className="inline-flex h-9 shrink-0 items-center rounded-lg bg-brand px-5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark"
-              >
-                Create Donor Account
-              </button>
+             <button
+  type="submit"
+  disabled={loading}
+  className="inline-flex h-9 shrink-0 items-center rounded-lg bg-brand px-5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {loading ? "Creating Account..." : "Create Donor Account"}
+</button>
             </div>
           </form>
         </div>
