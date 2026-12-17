@@ -5,6 +5,8 @@ import UrgentRequests from "@/components/HomePage/UrgentRequests";
 import Features from "@/components/HomePage/Features";
 import DonorCTA from "@/components/HomePage/DonorCTA";
 import Contact from "@/components/HomePage/Contact";
+import Footer from "@/components/HomePage/Footer";
+import AiAgent from "@/components/HomePage/AiAgent";
 
 const Page = () => {
   return (
@@ -16,6 +18,8 @@ const Page = () => {
       <Features />
       <DonorCTA />
       <Contact />
+      <Footer />
+      <AiAgent />
     </main>
   );
 };
