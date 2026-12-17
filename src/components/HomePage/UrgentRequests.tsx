@@ -126,7 +126,7 @@ export default function UrgentRequests() {
       aria-labelledby="urgent-blood-requests"
       className="w-full bg-white py-16"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-5">
+      <div className="mx-auto w-full px-5">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
             <h2
