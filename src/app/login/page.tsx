@@ -1,11 +1,7 @@
-import React from 'react';
+import LoginForm from "@/components/Login/LoginForm";
 
-const logInPage = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+const LogInPage = () => {
+  return <LoginForm />;
 };
 
-export default logInPage;
+export default LogInPage;
