@@ -42,7 +42,7 @@ export default function Footer() {
                 BloodLink
               </span>
             </Link>
-            <p className="mt-3 text-sm leading-5 text-muted">
+            <p className="mt-3 text-sm leading-5 text-subtle">
               Every Drop Connects. Every Donor Matters. A humanitarian network
               linking voluntary donors with urgent hospital needs.
             </p>
@@ -59,7 +59,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm leading-5 text-muted transition-colors hover:text-brand"
+                      className="text-sm leading-5 text-subtle transition-colors hover:text-brand"
                     >
                       {link.label}
                     </Link>
@@ -112,7 +112,7 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
-            <p className="mt-4 text-sm leading-5 text-muted">
+            <p className="mt-4 text-sm leading-5 text-subtle">
               © 2026 BloodLink. All rights reserved.
             </p>
           </div>

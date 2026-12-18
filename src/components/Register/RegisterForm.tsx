@@ -9,7 +9,7 @@ import { toast } from "sonner";
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 const fieldClass =
-  "mt-1 h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none";
+  "mt-1 h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none";
 
 const labelClass = "block text-[13px] leading-4 font-medium text-ink";
 
@@ -21,7 +21,7 @@ const chevron = (
     strokeWidth={2}
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted"
+    className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
   >
     <path d="m6 9 6 6 6-6" />
@@ -142,7 +142,7 @@ const [loading, setLoading] = useState(false);
           <h1 className="text-[26px] leading-8 font-bold text-ink sm:text-[32px] sm:leading-9">
             Become a Verified Donor
           </h1>
-          <p className="mt-2 text-sm leading-5 text-muted">
+          <p className="mt-2 text-sm leading-5 text-subtle">
             Complete your donor profile so patients and hospitals in your
             district can connect with you safely.
           </p>
@@ -153,7 +153,7 @@ const [loading, setLoading] = useState(false);
           >
             {/* Avatar */}
             <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-line text-muted">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-line text-subtle">
                 {avatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -211,7 +211,7 @@ const [loading, setLoading] = useState(false);
                     </svg>
                     Upload Photo
                   </button>
-                  <span className="text-[11px] leading-4 text-muted">
+                  <span className="text-[11px] leading-4 text-subtle">
                     JPG or PNG, max 2 MB
                   </span>
                 </div>
@@ -321,7 +321,7 @@ const [loading, setLoading] = useState(false);
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted hover:text-ink"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-subtle hover:text-ink"
                   >
                     {eye(!showPassword)}
                   </button>
@@ -345,7 +345,7 @@ const [loading, setLoading] = useState(false);
                         ? "Hide confirm password"
                         : "Show confirm password"
                     }
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted hover:text-ink"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-subtle hover:text-ink"
                   >
                     {eye(!showConfirm)}
                   </button>
@@ -355,7 +355,7 @@ const [loading, setLoading] = useState(false);
 
             {/* Submit */}
             <div className="mt-6 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[11px] leading-4 text-muted">
+              <p className="text-[11px] leading-4 text-subtle">
                 Your email is kept private and never shown in public donor
                 searches.
               </p>

@@ -56,7 +56,7 @@ export default function Navbar() {
               className={`text-sm font-medium transition-colors ${
                 isActive(link.href)
                   ? "text-brand hover:text-brand-dark"
-                  : "text-muted hover:text-ink"
+                  : "text-subtle hover:text-ink"
               }`}
             >
               {link.label}
@@ -69,7 +69,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Toggle theme"
-            className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-muted transition-colors hover:bg-[#faf9f6] hover:text-ink sm:flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink sm:flex"
           >
             <svg
               viewBox="0 0 24 24"
@@ -104,7 +104,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-muted transition-colors hover:bg-[#faf9f6] hover:text-ink lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink lg:hidden"
           >
             {menuOpen ? (
               <svg
@@ -146,7 +146,7 @@ export default function Navbar() {
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive(link.href)
                       ? "bg-brand/5 text-brand"
-                      : "text-muted hover:bg-[#faf9f6] hover:text-ink"
+                      : "text-subtle hover:bg-[#faf9f6] hover:text-ink"
                   }`}
                 >
                   {link.label}

@@ -71,7 +71,7 @@ export default function Statistics() {
               className="flex h-[125px] flex-col rounded-[10px] border border-line bg-white p-5"
             >
               <div className="flex items-center justify-between">
-                <p className="text-xs leading-5 text-muted">{stat.label}</p>
+                <p className="text-xs leading-5 text-subtle">{stat.label}</p>
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -90,7 +90,7 @@ export default function Statistics() {
                 {stat.value}
               </p>
 
-              <p className="mt-1 text-xs leading-4 tracking-[0.01em] text-muted">
+              <p className="mt-1 text-xs leading-4 tracking-[0.01em] text-subtle">
                 {stat.note}
               </p>
             </li>

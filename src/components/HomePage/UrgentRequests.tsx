@@ -70,9 +70,9 @@ function RequestCard({ request }: { request: BloodRequest }) {
         </span>
       </div>
 
-      <p className="mt-1 text-[13px] leading-5 text-muted">{request.hospital}</p>
+      <p className="mt-1 text-[13px] leading-5 text-subtle">{request.hospital}</p>
 
-      <div className="mt-3 space-y-1 text-[13px] leading-5 text-muted">
+      <div className="mt-3 space-y-1 text-[13px] leading-5 text-subtle">
         <p className="flex items-center gap-2">
           <svg
             viewBox="0 0 24 24"
@@ -135,7 +135,7 @@ export default function UrgentRequests() {
             >
               Urgent Blood Requests
             </h2>
-            <p className="mt-1 text-sm leading-5 text-muted">
+            <p className="mt-1 text-sm leading-5 text-subtle">
               Pending requests verified by families and hospital coordinators.
             </p>
           </div>

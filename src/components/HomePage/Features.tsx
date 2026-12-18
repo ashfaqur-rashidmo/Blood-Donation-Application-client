@@ -80,7 +80,7 @@ export default function Features() {
             >
               Built for speed, trust, and human dignity.
             </h2>
-            <p className="mt-3 text-[16px] leading-6 text-muted">
+            <p className="mt-3 text-[16px] leading-6 text-subtle">
               When a family faces an emergency, searching through social media
               posts wastes critical minutes. BloodLink brings structure and
               verification to every request.
@@ -110,7 +110,7 @@ export default function Features() {
                 <h3 className="mt-1.5 text-[15px] leading-6 font-semibold text-ink">
                   {feature.title}
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-5 text-muted">
+                <p className="mt-1.5 text-[14px] leading-5 text-subtle">
                   {feature.description}
                 </p>
               </div>

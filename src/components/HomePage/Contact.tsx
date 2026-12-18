@@ -51,7 +51,7 @@ export default function Contact() {
             >
               Contact BloodLink
             </h2>
-            <p className="mt-3 max-w-[440px] text-sm leading-[21px] text-muted">
+            <p className="mt-3 max-w-[440px] text-sm leading-[21px] text-subtle">
               Questions about donor eligibility, hospital partnerships, or
               volunteer coordination? Reach our support desk.
             </p>
@@ -97,7 +97,7 @@ export default function Contact() {
                   type="text"
                   name="name"
                   placeholder="Rafiqul Islam"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
                 />
               </label>
               <label className="block text-[13px] leading-4 font-medium text-ink">
@@ -108,7 +108,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   placeholder="rafiq@hospital.org"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
                 />
               </label>
             </div>
@@ -120,7 +120,7 @@ export default function Contact() {
               <textarea
                 name="message"
                 placeholder="How can our team assist you?"
-                className="mt-1 h-[88px] w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+                className="mt-1 h-[88px] w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
               />
             </label>
 

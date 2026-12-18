@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useState } from "react";
 
 const inputClass =
-  "h-10 w-full rounded-md border border-line bg-white pl-9 pr-9 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none";
+  "h-10 w-full rounded-md border border-line bg-white pl-9 pr-9 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none";
 
 const iconClass =
-  "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted";
+  "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-subtle";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -32,13 +32,13 @@ export default function LoginForm() {
             <h1 className="mt-6 max-w-[420px] text-xl leading-7 font-bold text-ink">
               Every Drop Connects. Every Donor Matters.
             </h1>
-            <p className="mt-2 max-w-[420px] text-[13px] leading-5 text-muted">
+            <p className="mt-2 max-w-[420px] text-[13px] leading-5 text-subtle">
               Sign in to manage your donation requests, respond to urgent
               hospital needs, and keep your availability up to date.
             </p>
           </div>
 
-          <p className="text-[11px] leading-4 text-muted">
+          <p className="text-[11px] leading-4 text-subtle">
             Trusted by donors and hospital coordinators nationwide.
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function LoginForm() {
             <h2 className="text-[30px] leading-9 font-bold text-ink">
               Welcome back
             </h2>
-            <p className="mt-1 text-[13px] leading-5 text-muted">
+            <p className="mt-1 text-[13px] leading-5 text-subtle">
               Enter your credentials to access your BloodLink dashboard.
             </p>
 
@@ -108,7 +108,7 @@ export default function LoginForm() {
                     type="button"
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted hover:text-ink"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-subtle hover:text-ink"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -163,7 +163,7 @@ export default function LoginForm() {
               </button>
             </form>
 
-            <p className="mt-5 text-center text-xs text-muted">
+            <p className="mt-5 text-center text-xs text-subtle">
               New to BloodLink?{" "}
               <Link
                 href="/register"

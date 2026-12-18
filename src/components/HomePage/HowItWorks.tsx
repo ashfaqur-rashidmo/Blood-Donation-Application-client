@@ -68,7 +68,7 @@ export default function HowItWorks() {
       >
         How BloodLink Works
       </h2>
-      <p className="mt-2 text-[15px] leading-5 text-muted">
+      <p className="mt-2 text-[15px] leading-5 text-subtle">
         Three clear steps from donor registration to safe hospital
         coordination.
       </p>
@@ -94,13 +94,13 @@ export default function HowItWorks() {
                   {step.icon}
                 </svg>
               </span>
-              <span className="text-xs leading-4 text-muted">{step.step}</span>
+              <span className="text-xs leading-4 text-subtle">{step.step}</span>
             </div>
 
             <h3 className="mt-3 text-base leading-6 font-bold text-ink">
               {step.title}
             </h3>
-            <p className="mt-1 text-[13px] leading-5 text-muted">
+            <p className="mt-1 text-[13px] leading-5 text-subtle">
               {step.description}
             </p>
           </li>

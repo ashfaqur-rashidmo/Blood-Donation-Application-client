@@ -24,14 +24,14 @@ export default function AiAgent() {
             </p>
           </div>
           <div className="px-5 py-4">
-            <p className="text-sm leading-5 text-muted">
+            <p className="text-sm leading-5 text-subtle">
               Hi! The assistant is not connected yet. Chat logic will be
               implemented here.
             </p>
             <input
               type="text"
               placeholder="How can our team assist you?"
-              className="mt-3 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+              className="mt-3 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
             />
           </div>
         </div>

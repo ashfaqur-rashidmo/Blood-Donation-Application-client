@@ -30,7 +30,7 @@ export default function Hero() {
             Can Save a Life.
           </h1>
 
-          <p className="mt-[14px] text-base leading-6 text-muted">
+          <p className="mt-[14px] text-base leading-6 text-subtle">
             BloodLink connects verified voluntary blood donors with patients and
             hospitals facing urgent shortages across every district and upazila.
           </p>
@@ -50,7 +50,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <ul className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] leading-5 text-muted">
+          <ul className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] leading-5 text-subtle">
             {features.map((feature) => (
               <li key={feature.label} className="flex items-center gap-2.5">
                 <svg
@@ -95,7 +95,7 @@ export default function Hero() {
               <p className="text-sm leading-4 font-bold whitespace-nowrap text-ink">
                 1,420 Donors
               </p>
-              <p className="text-[13px] leading-4 whitespace-nowrap text-muted">
+              <p className="text-[13px] leading-4 whitespace-nowrap text-subtle">
                 Active in Dhaka
               </p>
             </div>
@@ -116,7 +116,7 @@ export default function Hero() {
               <p className="text-[13px] leading-5 font-semibold whitespace-nowrap text-ink">
                 Dhaka Medical College
               </p>
-              <p className="text-[13px] leading-4 whitespace-nowrap text-muted">
+              <p className="text-[13px] leading-4 whitespace-nowrap text-subtle">
                 Needed today · 2:00 PM
               </p>
             </div>
