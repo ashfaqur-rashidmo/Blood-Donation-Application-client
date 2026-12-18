@@ -24,6 +24,10 @@ export const auth = betterAuth({
         defaultValue: "donor",
         input: false,
       },
+      // Profile fields - editable from the profile page.
+      bloodGroup: { type: "string", required: false, input: true },
+      district: { type: "string", required: false, input: true },
+      upazila: { type: "string", required: false, input: true },
     },
   },
 });
