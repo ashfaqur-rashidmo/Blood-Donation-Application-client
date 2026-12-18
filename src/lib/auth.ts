@@ -6,11 +6,24 @@ const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db("blood-donation-app");
 
 export const auth = betterAuth({
-      emailAndPassword: { 
-      enabled: true, 
+  emailAndPassword: {
+    enabled: true,
   },
 
   database: mongodbAdapter(db, {
     client,
   }),
+
+  user: {
+    additionalFields: {
+      // Every new account starts as a donor.
+      // `input: false` means the client cannot choose its own role at signup.
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "donor",
+        input: false,
+      },
+    },
+  },
 });

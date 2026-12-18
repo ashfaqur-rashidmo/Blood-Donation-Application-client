@@ -1,11 +1,15 @@
-const CreateDonationRequestPage = () => {
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import CreateDonationRequestForm from "@/components/Dashboard/CreateDonationRequestForm";
+
+const CreateDonationRequestPage = async () => {
+  const session = await auth.api.getSession({ headers: await headers() });
+
   return (
-    <section>
-      <h1 className="text-2xl font-bold text-ink">Create Donation Request</h1>
-      <p className="mt-2 text-sm text-subtle">
-        Post a new blood request with blood group, hospital and location.
-      </p>
-    </section>
+    <CreateDonationRequestForm
+      requesterName={session?.user.name ?? ""}
+      requesterEmail={session?.user.email ?? ""}
+    />
   );
 };
 

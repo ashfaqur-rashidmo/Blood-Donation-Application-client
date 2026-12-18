@@ -22,7 +22,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { currentUser, roleLabel, type Role } from "@/data/current-user";
+import { roleLabel, type Role } from "@/data/roles";
+
+export type SidebarUser = {
+  name: string;
+  email: string;
+  role: Role;
+  image?: string | null;
+};
 
 type NavLink = {
   label: string;
@@ -43,26 +50,24 @@ const navLinks: NavLink[] = [
   { label: "All Requests", href: "/dashboard/all-blood-donation-request", icon: Droplet, roles: ["admin", "volunteer"] },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({ user }: { user: SidebarUser }) {
   const pathname = usePathname();
 
-  // Keep only the links allowed for the current user's role.
-  const visibleLinks = navLinks.filter((link) =>
-    link.roles.includes(currentUser.role),
-  );
+  // Keep only the links allowed for this user's role.
+  const visibleLinks = navLinks.filter((link) => link.roles.includes(user.role));
 
   // If there is no profile image, show the first letter of the name.
-  const firstLetter = currentUser.name.charAt(0).toUpperCase();
+  const firstLetter = user.name.charAt(0).toUpperCase();
 
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-3 px-2 py-3">
-          {currentUser.avatar ? (
+          {user.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={currentUser.avatar}
-              alt={currentUser.name}
+              src={user.image}
+              alt={user.name}
               className="h-9 w-9 shrink-0 rounded-full object-cover"
             />
           ) : (
@@ -75,10 +80,8 @@ export function AppSidebar() {
           )}
 
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{currentUser.name}</p>
-            <p className="truncate text-xs text-subtle">
-              {roleLabel[currentUser.role]}
-            </p>
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs text-subtle">{roleLabel[user.role]}</p>
           </div>
         </div>
       </SidebarHeader>
@@ -86,7 +89,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>
-            {roleLabel[currentUser.role]} Dashboard
+            {roleLabel[user.role]} Dashboard
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

@@ -1,4 +1,5 @@
-import { currentUser } from "@/data/current-user";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 const stats = [
   { label: "Total Donations", value: "12", note: "+2 this year" },
@@ -29,12 +30,15 @@ const statusStyles: Record<string, string> = {
   Pending: "bg-[#FDF3E1] text-[#A66A0B]",
 };
 
-const DashBoardHomePage = () => {
+const DashBoardHomePage = async () => {
+  const session = await auth.api.getSession({ headers: await headers() });
+  const firstName = session?.user.name.split(" ")[0] ?? "there";
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl leading-8 font-bold text-ink">
-          Welcome back, {currentUser.name.split(" ")[0]}
+          Welcome back, {firstName}
         </h1>
         <p className="mt-1 text-sm leading-5 text-subtle">
           Here is a summary of your donor activity.
