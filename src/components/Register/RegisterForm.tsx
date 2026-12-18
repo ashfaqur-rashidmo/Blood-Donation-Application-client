@@ -110,13 +110,25 @@ const [loading, setLoading] = useState(false);
     let imageUrl: string | undefined;
 
     // Step 2: Register user with Better Auth.
-    const { data, error } = await authClient.signUp.email({
+    // SignUpPayload adds the profile fields on top of the default sign-up body.
+    type SignUpPayload = Parameters<typeof authClient.signUp.email>[0] & {
+      bloodGroup?: string;
+      district?: string;
+      upazila?: string;
+    };
+
+    const payload: SignUpPayload = {
       email,
       password,
       name,
       image: imageUrl,
       callbackURL: "/dashboard",
-    });
+      bloodGroup,
+      district,
+      upazila,
+    };
+
+    const { data, error } = await authClient.signUp.email(payload);
 
     if (error) {
       toast.error(error.message || "Registration failed.");

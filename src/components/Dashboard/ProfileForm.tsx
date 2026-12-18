@@ -233,7 +233,7 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
               className={`${fieldClass} appearance-none pr-9`}
             >
               <option value="" disabled>
-                Select blood group
+                {editing ? "Select blood group" : "Not set"}
               </option>
               {bloodGroups.map((group) => (
                 <option key={group} value={group}>
@@ -261,7 +261,7 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
               className={`${fieldClass} appearance-none pr-9`}
             >
               <option value="" disabled>
-                Select district
+                {editing ? "Select district" : "Not set"}
               </option>
               {Object.keys(districts).map((name) => (
                 <option key={name} value={name}>
@@ -285,7 +285,7 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
               className={`${fieldClass} appearance-none pr-9`}
             >
               <option value="" disabled>
-                Select upazila
+                {editing ? "Select upazila" : "Not set"}
               </option>
               {(districts[form.district] ?? []).map((name) => (
                 <option key={name} value={name}>

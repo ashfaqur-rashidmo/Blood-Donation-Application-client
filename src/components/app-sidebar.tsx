@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import {
   Droplet,
   FilePlus2,
   Files,
+  LogOut,
   User,
   Users,
   type LucideIcon,
@@ -23,6 +25,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { roleLabel, type Role } from "@/data/roles";
+import { authClient } from "@/lib/auth-client";
 
 export type SidebarUser = {
   name: string;
@@ -43,7 +46,7 @@ const navLinks: NavLink[] = [
   // Donor dashboard
   { label: "My Requests", href: "/dashboard/my-donation-requests", icon: Files, roles: ["donor"] },
   { label: "Create Request", href: "/dashboard/create-donation-request", icon: FilePlus2, roles: ["donor"] },
-  { label: "Profile", href: "/dashboard/profile", icon: User, roles: ["donor"] },
+  { label: "Profile", href: "/dashboard/profile", icon: User, roles: ["donor", "admin", "volunteer"] },
 
   // Admin dashboard
   { label: "All Users", href: "/dashboard/all-users", icon: Users, roles: ["admin"] },
@@ -52,6 +55,19 @@ const navLinks: NavLink[] = [
 
 export function AppSidebar({ user }: { user: SidebarUser }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleLogout() {
+    setSigningOut(true);
+    try {
+      await authClient.signOut();
+      router.push("/login");
+      router.refresh();
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   // Keep only the links allowed for this user's role.
   const visibleLinks = navLinks.filter((link) => link.roles.includes(user.role));
@@ -116,7 +132,20 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter />
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={handleLogout}
+              disabled={signingOut}
+              className="text-subtle hover:text-ink"
+            >
+              <LogOut />
+              <span>{signingOut ? "Logging out..." : "Log out"}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
