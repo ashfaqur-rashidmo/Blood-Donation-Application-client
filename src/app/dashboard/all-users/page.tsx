@@ -1,10 +1,13 @@
+import AllUsersTable from "@/components/Dashboard/AllUsersTable";
+
 const AllUsersPage = () => {
   return (
     <section>
-      <h1 className="text-2xl font-bold text-ink">All Users</h1>
-      <p className="mt-2 text-sm text-subtle">
-        Admin view of every registered donor and their status.
+      <h1 className="text-2xl leading-8 font-bold text-ink">All Users</h1>
+      <p className="mt-1 mb-6 text-sm leading-5 text-subtle">
+        Manage every registered account: block users or change their role.
       </p>
+      <AllUsersTable />
     </section>
   );
 };
