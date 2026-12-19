@@ -61,7 +61,14 @@ function formatTime(value: string) {
   return `${String(h).padStart(2, "0")}:${String(minute || 0).padStart(2, "0")} ${suffix}`;
 }
 
-export default function MyDonationRequestsTable({userId,}: {userId: string}) {
+// `all` = every request in the network (admin board), otherwise only `userId`'s requests.
+export default function MyDonationRequestsTable({
+  userId,
+  all = false,
+}: {
+  userId: string;
+  all?: boolean;
+}) {
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const [requests, setRequests] = useState<DonationRequest[]>([]);
@@ -86,7 +93,9 @@ export default function MyDonationRequestsTable({userId,}: {userId: string}) {
         });
         if (status) params.set("status", status);
 
-        const res = await fetch(`${API_URL}/donation-requests/mine?${params}`, {
+        // Admins see every request, donors only their own.
+        const endpoint = all ? "/donation-requests" : "/donation-requests/mine";
+        const res = await fetch(`${API_URL}${endpoint}?${params}`, {
           credentials: "include",
           signal: controller.signal,
         });
@@ -108,7 +117,7 @@ export default function MyDonationRequestsTable({userId,}: {userId: string}) {
 
     load();
     return () => controller.abort();
-  }, [status, page, refreshKey]);
+  }, [status, page, refreshKey, all, userId]);
 
   function selectTab(value: string) {
     setLoading(true);
