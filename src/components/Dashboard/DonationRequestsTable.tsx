@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -62,12 +63,18 @@ function formatTime(value: string) {
 }
 
 // `all` = every request in the network (admin board), otherwise only `userId`'s requests.
+// `canManage` = can edit/delete; volunteers only update the status.
+// `recent` = compact 3-row version for the dashboard home (no filters, no pagination).
 export default function MyDonationRequestsTable({
   userId,
   all = false,
+  canManage = true,
+  recent = false,
 }: {
   userId: string;
   all?: boolean;
+  canManage?: boolean;
+  recent?: boolean;
 }) {
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
@@ -78,7 +85,6 @@ export default function MyDonationRequestsTable({
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [deleteTarget, setDeleteTarget] = useState<DonationRequest | null>(null);
-  const [viewTarget, setViewTarget] = useState<DonationRequest | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -88,7 +94,7 @@ export default function MyDonationRequestsTable({
       try {
         const params = new URLSearchParams({
           page: String(page),
-          limit: String(PAGE_SIZE),
+          limit: String(recent ? 3 : PAGE_SIZE),
           userId,
         });
         if (status) params.set("status", status);
@@ -117,7 +123,7 @@ export default function MyDonationRequestsTable({
 
     load();
     return () => controller.abort();
-  }, [status, page, refreshKey, all, userId]);
+  }, [status, page, refreshKey, all, userId, recent]);
 
   function selectTab(value: string) {
     setLoading(true);
@@ -168,9 +174,13 @@ export default function MyDonationRequestsTable({
     }
   }
 
+  // The recent section on the dashboard home is hidden when there is nothing to show.
+  if (recent && !loading && requests.length === 0 && !error) return null;
+
   return (
     <div>
-      {/* Filters + count */}
+      {/* Filters + count (hidden in the compact recent view) */}
+      {!recent && (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {tabs.map((tab) => {
@@ -196,6 +206,7 @@ export default function MyDonationRequestsTable({
           Showing {requests.length} of {total} requests
         </p>
       </div>
+      )}
 
       {error && (
         <p role="alert" className="mt-4 text-sm text-brand">
@@ -289,9 +300,8 @@ export default function MyDonationRequestsTable({
                         </>
                       )}
 
-                      <button
-                        type="button"
-                        onClick={() => setViewTarget(request)}
+                      <Link
+                        href={`/dashboard/donation-requests/${request._id}`}
                         aria-label={`View request for ${request.recipientName}`}
                         className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
                       >
@@ -299,33 +309,36 @@ export default function MyDonationRequestsTable({
                           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
                           <circle cx="12" cy="12" r="3" />
                         </svg>
-                      </button>
+                      </Link>
 
-                      <button
-                        type="button"
-                        aria-label={`Edit request for ${request.recipientName}`}
-                        title="Edit page coming later"
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
-                          <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                        </svg>
-                      </button>
+                      {canManage && (
+                        <>
+                          <Link
+                            href={`/dashboard/donation-requests/${request._id}/edit`}
+                            aria-label={`Edit request for ${request.recipientName}`}
+                            className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
+                          >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+                              <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                            </svg>
+                          </Link>
 
-                      <button
-                        type="button"
-                        onClick={() => setDeleteTarget(request)}
-                        aria-label={`Delete request for ${request.recipientName}`}
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-brand transition-colors hover:bg-[#FFEDEC]"
-                      >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
-                          <path d="M3 6h18" />
-                          <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                          <path d="M10 11v6" />
-                          <path d="M14 11v6" />
-                        </svg>
-                      </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(request)}
+                            aria-label={`Delete request for ${request.recipientName}`}
+                            className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-brand transition-colors hover:bg-[#FFEDEC]"
+                          >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
+                              <path d="M3 6h18" />
+                              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                              <path d="M10 11v6" />
+                              <path d="M14 11v6" />
+                            </svg>
+                          </button>
+                        </>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -335,8 +348,19 @@ export default function MyDonationRequestsTable({
         </table>
       </div>
 
+      {recent && (
+        <div className="mt-4">
+          <Link
+            href="/dashboard/my-donation-requests"
+            className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+          >
+            View all my requests
+          </Link>
+        </div>
+      )}
+
       {/* Pagination */}
-      {totalPages > 1 && (
+      {!recent && totalPages > 1 && (
         <div className="mt-4 flex items-center justify-center gap-2">
           <button
             type="button"
@@ -400,50 +424,6 @@ export default function MyDonationRequestsTable({
                 className="h-9 rounded-md bg-brand px-4 text-[13px] font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
               >
                 Delete request
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Details */}
-      {viewTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-5">
-          <div role="dialog" aria-modal="true" aria-labelledby="view-title" className="w-full max-w-[460px] rounded-xl bg-white p-6 shadow-xl">
-            <div className="flex items-start justify-between gap-4">
-              <h2 id="view-title" className="text-base font-semibold text-ink">
-                Request details
-              </h2>
-              <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${statusStyles[viewTarget.status] ?? statusStyles.pending}`}>
-                {statusLabels[viewTarget.status] ?? viewTarget.status}
-              </span>
-            </div>
-
-            <dl className="mt-4 space-y-2 text-sm">
-              {[
-                ["Recipient", viewTarget.recipientName],
-                ["Location", `${viewTarget.recipientUpazila}, ${viewTarget.recipientDistrict}`],
-                ["Hospital", viewTarget.hospitalName],
-                ["Address", viewTarget.fullAddress],
-                ["Blood group", viewTarget.bloodGroup],
-                ["Date & time", `${formatDate(viewTarget.donationDate)} · ${formatTime(viewTarget.donationTime)}`],
-                ["Donor", viewTarget.donor ? `${viewTarget.donor.name} (${viewTarget.donor.email})` : "Not assigned"],
-                ["Message", viewTarget.requestMessage || "—"],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="shrink-0 text-subtle">{label}</dt>
-                  <dd className="text-right text-ink">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-5 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setViewTarget(null)}
-                className="h-9 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink hover:bg-paper"
-              >
-                Close
               </button>
             </div>
           </div>

@@ -27,17 +27,34 @@ const chevron = (
   </svg>
 );
 
+export type EditableRequest = {
+  _id: string;
+  recipientName: string;
+  recipientDistrict: string;
+  recipientUpazila: string;
+  hospitalName: string;
+  fullAddress: string;
+  bloodGroup: string;
+  donationDate: string;
+  donationTime: string;
+  requestMessage?: string;
+};
+
 type Props = {
   requesterName: string;
   requesterEmail: string;
+  // When a request is passed the form edits it instead of creating a new one.
+  request?: EditableRequest;
 };
 
 export default function CreateDonationRequestForm({
   requesterName,
   requesterEmail,
+  request,
 }: Props) {
   const router = useRouter();
-  const [district, setDistrict] = useState("");
+  const isEdit = Boolean(request);
+  const [district, setDistrict] = useState(request?.recipientDistrict ?? "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -61,17 +78,27 @@ export default function CreateDonationRequestForm({
     setError("");
 
     try {
-      const res = await fetch(`${API_URL}/donation-request`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include", // sends the Better Auth session cookie
-        body: JSON.stringify(body),
-      });
+      const res = await fetch(
+        isEdit
+          ? `${API_URL}/donation-request/${request!._id}`
+          : `${API_URL}/donation-request`,
+        {
+          method: isEdit ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include", // sends the Better Auth session cookie
+          body: JSON.stringify(body),
+        }
+      );
 
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(data.message || "Could not create the donation request");
+        throw new Error(
+          data.message ||
+            (isEdit
+              ? "Could not update the donation request"
+              : "Could not create the donation request")
+        );
       }
 
       router.push("/dashboard/my-donation-requests");
@@ -127,6 +154,7 @@ export default function CreateDonationRequestForm({
             name="recipientName"
             placeholder="e.g., Amina Begum"
             required
+            defaultValue={request?.recipientName}
             className={fieldClass}
           />
         </label>
@@ -159,7 +187,7 @@ export default function CreateDonationRequestForm({
           <span className="relative block">
             <select
               name="recipientUpazila"
-              defaultValue=""
+              defaultValue={request?.recipientUpazila ?? ""}
               disabled={!district}
               required
               className={`${fieldClass} appearance-none pr-9 disabled:cursor-not-allowed disabled:opacity-60`}
@@ -184,6 +212,7 @@ export default function CreateDonationRequestForm({
             name="hospitalName"
             placeholder="Dhaka Medical College Hospital"
             required
+            defaultValue={request?.hospitalName}
             className={fieldClass}
           />
         </label>
@@ -195,6 +224,7 @@ export default function CreateDonationRequestForm({
             name="fullAddress"
             placeholder="Zahir Raihan Rd, Dhaka"
             required
+            defaultValue={request?.fullAddress}
             className={fieldClass}
           />
         </label>
@@ -212,7 +242,7 @@ export default function CreateDonationRequestForm({
           <span className="relative block">
             <select
               name="bloodGroup"
-              defaultValue=""
+              defaultValue={request?.bloodGroup ?? ""}
               required
               className={`${fieldClass} appearance-none pr-9`}
             >
@@ -234,6 +264,7 @@ export default function CreateDonationRequestForm({
           <input
             type="date"
             name="donationDate"
+            defaultValue={request?.donationDate?.slice(0, 10)}
             required
             className={fieldClass}
           />
@@ -244,6 +275,7 @@ export default function CreateDonationRequestForm({
           <input
             type="time"
             name="donationTime"
+            defaultValue={request?.donationTime}
             required
             className={fieldClass}
           />
@@ -254,6 +286,7 @@ export default function CreateDonationRequestForm({
           <textarea
             name="requestMessage"
             placeholder="Explain why the patient needs blood and any ward/unit instructions..."
+            defaultValue={request?.requestMessage}
             className="h-[96px] w-full rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
           />
         </label>
@@ -268,7 +301,9 @@ export default function CreateDonationRequestForm({
       <div className="mt-6 flex items-center justify-end gap-3">
         <button
           type="button"
-          onClick={() => router.push("/dashboard")}
+          onClick={() =>
+            router.push(isEdit ? "/dashboard/my-donation-requests" : "/dashboard")
+          }
           className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
         >
           Cancel
@@ -278,7 +313,13 @@ export default function CreateDonationRequestForm({
           disabled={loading}
           className="inline-flex h-9 items-center rounded-md bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Submitting..." : "Submit Donation Request"}
+          {loading
+            ? isEdit
+              ? "Updating..."
+              : "Submitting..."
+            : isEdit
+              ? "Update Donation Request"
+              : "Submit Donation Request"}
         </button>
       </div>
     </form>

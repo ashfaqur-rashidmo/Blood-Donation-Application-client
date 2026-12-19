@@ -1,6 +1,7 @@
 import { Droplet, Users, Wallet, type LucideIcon } from "lucide-react";
 import { requireAuth } from "@/lib/session";
 import { normalizeRole } from "@/data/roles";
+import DonationRequestsTable from "@/components/Dashboard/DonationRequestsTable";
 
 type Stats = {
   totalDonors: number;
@@ -59,14 +60,24 @@ const DashBoardHomePage = async () => {
           Welcome back, {firstName}
         </h1>
         <p className="mt-1 text-sm leading-5 text-subtle">
-          {role === "admin"
+          {role === "admin" || role === "volunteer"
             ? "Here is an overview of the BloodLink network."
             : "Here is a summary of your donor activity."}
         </p>
       </div>
 
-      {/* Admin sees the network statistics, donors do not. */}
-      {role === "admin" && <AdminHome />}
+      {/* Admin and volunteer see the network statistics, donors do not. */}
+      {(role === "admin" || role === "volunteer") && <AdminHome />}
+
+      {/* Donor home: the 3 most recent requests (hidden when there are none). */}
+      {role === "donor" && (
+        <div>
+          <h2 className="mb-3 text-sm leading-5 font-semibold text-ink">
+            Recent Donation Requests
+          </h2>
+          <DonationRequestsTable userId={session.user.id} recent />
+        </div>
+      )}
     </div>
   );
 };
