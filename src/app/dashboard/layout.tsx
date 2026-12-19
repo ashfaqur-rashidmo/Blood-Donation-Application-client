@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
-import { auth } from "@/lib/auth";
+import { requireAuth } from "@/lib/session";
 import { normalizeRole } from "@/data/roles";
 
 export const metadata: Metadata = {
@@ -11,9 +9,8 @@ export const metadata: Metadata = {
 };
 
 const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
-  // Real logged-in user from the Better Auth session.
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login");
+  // Real logged-in user from the Better Auth session (redirects to /login if none).
+  const session = await requireAuth();
 
   const user = {
     name: session.user.name,

@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { districts } from "@/data/bd-locations";
 import { roleLabel, type Role } from "@/data/roles";
+import { toast } from "sonner";
+import { uploadAvatar } from "@/lib/upload-avatar";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -44,7 +46,8 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   const [form, setForm] = useState({
     name: user.name,
@@ -57,44 +60,72 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
   const firstLetter = user.name.charAt(0).toUpperCase();
 
   function startEditing() {
-    // Reset the form to the saved values before editing.
+  setForm({
+    name: user.name,
+    bloodGroup: user.bloodGroup ?? "",
+    district: user.district ?? "",
+    upazila: user.upazila ?? "",
+  });
+
+  setEditing(true);
+}
+
+  function cancelEditing() {
+    // Throw away the changes and go back to the saved values.
     setForm({
       name: user.name,
       bloodGroup: user.bloodGroup ?? "",
       district: user.district ?? "",
       upazila: user.upazila ?? "",
     });
-    setMessage(null);
-    setEditing(true);
+    setAvatarPreview(null);
+    setAvatarUrl(null);
+    setEditing(false);
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSaving(true);
-    setMessage(null);
+ async function saveProfile() {
+  setSaving(true);
 
-    try {
-      const res = await fetch("/api/profile", {
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/profile`,
+      {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const body = await res.json().catch(() => ({}));
+        credentials: "include", // send the session cookie to the API
+        body: JSON.stringify({ ...form, ...(avatarUrl ? { image: avatarUrl } : {}) }),
+      }
+    );
 
-      if (!res.ok) throw new Error(body.message || "Could not update the profile");
+    const body = await res.json().catch(() => ({}));
 
-      setEditing(false);
-      setMessage({ type: "success", text: "Profile updated successfully." });
-      router.refresh(); // refresh the session data (sidebar name too)
-    } catch (err) {
-      setMessage({
-        type: "error",
-        text: err instanceof Error ? err.message : "Something went wrong",
-      });
-    } finally {
-      setSaving(false);
+    if (!res.ok) {
+      throw new Error(body.message || "Could not update the profile");
     }
+
+    setEditing(false);
+
+    toast.success("Profile updated successfully!", {
+      description: "Your profile information has been saved.",
+    });
+
+    router.refresh();
+  } catch (err) {
+    toast.error("Profile update failed", {
+      description:
+        err instanceof Error ? err.message : "Something went wrong.",
+    });
+  } finally {
+    setSaving(false);
   }
+}
+
+
+// Keeps Enter-key submission working; the Save button calls saveProfile directly.
+function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  saveProfile();
+}
 
   return (
     <form
@@ -113,33 +144,31 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
         </div>
 
         {editing ? (
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex h-9 items-center rounded-md bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {saving ? "Saving..." : "Save changes"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={startEditing}
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-3.5 w-3.5"
-              aria-hidden="true"
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={cancelEditing}
+              className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
             >
-              <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-            </svg>
-            Edit
-          </button>
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={saveProfile}
+              disabled={saving}
+              className="inline-flex h-9 items-center rounded-md bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {saving ? "Saving..." : "Save changes"}
+            </button>
+          </div>
+        ) : (
+      <button
+  type="button"
+  onClick={startEditing}
+  className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+>
+  Edit
+</button>
         )}
       </div>
 
@@ -167,10 +196,26 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
                 type="file"
                 accept="image/jpeg,image/png"
                 className="hidden"
-                onChange={(event) => {
+                onChange={async (event) => {
                   const file = event.target.files?.[0];
-                  // TODO: upload to ImageBB and save the URL with the profile.
-                  if (file) setAvatarPreview(URL.createObjectURL(file));
+                  if (!file) return;
+
+                  // Show the picked image immediately, then upload it to ImageBB.
+                  setAvatarPreview(URL.createObjectURL(file));
+                  setUploading(true);
+
+                  try {
+                    const url = await uploadAvatar(file);
+                    setAvatarUrl(url);
+                    setAvatarPreview(url);
+                  } catch (err) {
+                    toast.error(
+                      err instanceof Error ? err.message : "Could not upload the image.",
+                    );
+                    setAvatarPreview(null);
+                  } finally {
+                    setUploading(false);
+                  }
                 }}
               />
               <button
@@ -178,7 +223,7 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
                 onClick={() => fileInput.current?.click()}
                 className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
               >
-                Upload Photo
+                {uploading ? "Uploading..." : "Upload Photo"}
               </button>
               <span className="text-[11px] leading-4 text-subtle">
                 JPG or PNG, max 2 MB
@@ -297,15 +342,6 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
           </span>
         </label>
       </div>
-
-      {message && (
-        <p
-          role={message.type === "error" ? "alert" : "status"}
-          className={`mt-5 text-sm ${message.type === "error" ? "text-brand" : "text-[#23865B]"}`}
-        >
-          {message.text}
-        </p>
-      )}
     </form>
   );
 }

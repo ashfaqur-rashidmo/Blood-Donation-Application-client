@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
-import CreateDonationRequestForm from "@/components/Dashboard/CreateDonationRequestForm";
+import CreateDonationRequestForm from "@/components/Dashboard/DonationRequestForm";
 
 const CreateDonationRequestPage = async () => {
   const session = await auth.api.getSession({ headers: await headers() });

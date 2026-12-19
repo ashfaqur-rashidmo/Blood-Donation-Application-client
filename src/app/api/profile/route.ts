@@ -1,11 +1,12 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/session";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 // Update the logged-in user's profile (email is never changed here).
 export async function PUT(req: Request) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) {
     return Response.json({ message: "Unauthorized" }, { status: 401 });
   }

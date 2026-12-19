@@ -11,9 +11,17 @@ const navLinks = [
   { href: "/funding", label: "Funding" },
 ];
 
-export default function Navbar() {
+export type NavbarUser = {
+  name: string;
+  email: string;
+  image?: string | null;
+};
+
+export default function Navbar({ user }: { user: NavbarUser | null }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const firstLetter = user?.name.charAt(0).toUpperCase() ?? "";
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -85,19 +93,44 @@ export default function Navbar() {
             </svg>
           </button>
 
-          <Link
-            href="/login"
-            className="hidden h-9 items-center rounded-[10px] border border-[#eceae9] bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6] sm:inline-flex"
-          >
-            Login
-          </Link>
+          {user ? (
+            <Link
+              href="/dashboard"
+              className="hidden items-center gap-2 rounded-[10px] border border-[#eceae9] bg-white py-1 pr-3 pl-1 transition-colors hover:bg-[#faf9f6] sm:inline-flex"
+            >
+              {user.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={user.image}
+                  alt={user.name}
+                  className="h-7 w-7 rounded-full object-cover"
+                />
+              ) : (
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
+                  {firstLetter}
+                </span>
+              )}
+              <span className="max-w-[140px] truncate text-sm font-semibold text-ink">
+                {user.name}
+              </span>
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="hidden h-9 items-center rounded-[10px] border border-[#eceae9] bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6] sm:inline-flex"
+              >
+                Login
+              </Link>
 
-          <Link
-            href="/register"
-            className="inline-flex h-9 items-center rounded-[10px] bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-          >
-            Register
-          </Link>
+              <Link
+                href="/register"
+                className="inline-flex h-9 items-center rounded-[10px] bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              >
+                Register
+              </Link>
+            </>
+          )}
 
           <button
             type="button"
@@ -155,13 +188,35 @@ export default function Navbar() {
             </div>
 
             <div className="mt-2 border-t border-[#f1efef] pt-2 sm:hidden">
-              <Link
-                href="/login"
-                onClick={closeMenu}
-                className="flex h-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6]"
-              >
-                Login
-              </Link>
+              {user ? (
+                <Link
+                  href="/dashboard"
+                  onClick={closeMenu}
+                  className="flex h-9 items-center justify-center gap-2 rounded-[10px] border border-[#eceae9] bg-white text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6]"
+                >
+                  {user.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={user.image}
+                      alt={user.name}
+                      className="h-6 w-6 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-white">
+                      {firstLetter}
+                    </span>
+                  )}
+                  {user.name}
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="flex h-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6]"
+                >
+                  Login
+                </Link>
+              )}
             </div>
           </div>
         )}

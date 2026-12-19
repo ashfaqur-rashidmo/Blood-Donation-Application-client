@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
 
 const inputClass =
   "h-10 w-full rounded-md border border-line bg-white pl-9 pr-9 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none";
@@ -11,7 +14,47 @@ const iconClass =
   "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-subtle";
 
 export default function LoginForm() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") || "").trim();
+    const password = String(formData.get("password") || "");
+    const rememberMe = formData.get("remember") === "on";
+
+    if (!email || !password) {
+      toast.error("Please enter your email and password.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { error } = await authClient.signIn.email({
+        email,
+        password,
+        rememberMe,
+        callbackURL: "/dashboard",
+      });
+
+      if (error) {
+        toast.error(error.message || "Login failed.");
+        return;
+      }
+
+      toast.success("Welcome back!");
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <section className="flex-1">
@@ -55,7 +98,7 @@ export default function LoginForm() {
 
             <form
               className="mt-6"
-              onSubmit={(event) => event.preventDefault()}
+              onSubmit={handleSubmit}
             >
               <label className="block text-xs leading-4 font-semibold text-ink">
                 Email address
@@ -157,9 +200,10 @@ export default function LoginForm() {
 
               <button
                 type="submit"
-                className="mt-4 h-10 w-full rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                disabled={loading}
+                className="mt-4 h-10 w-full rounded-md bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Login
+                {loading ? "Logging in..." : "Login"}
               </button>
             </form>
 

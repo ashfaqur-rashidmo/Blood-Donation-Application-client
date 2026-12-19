@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { districts } from "@/data/bd-locations";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { uploadAvatar } from "@/lib/upload-avatar";
 import { toast } from "sonner";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
@@ -57,6 +58,8 @@ const eye = (off: boolean) => (
 
 export default function RegisterForm() {
   const [avatar, setAvatar] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const [district, setDistrict] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -66,11 +69,26 @@ const [upazila, setUpazila] = useState("");
 const [loading, setLoading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  const onAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const onAvatarChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    // TODO: upload to ImageBB and keep the returned URL instead of a local preview.
+
+    // Show the picked image immediately, then upload it to ImageBB.
     setAvatar(URL.createObjectURL(file));
+    setAvatarUrl(null);
+    setUploading(true);
+
+    try {
+      const url = await uploadAvatar(file);
+      setAvatarUrl(url);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not upload the image.",
+      );
+      setAvatar(null);
+    } finally {
+      setUploading(false);
+    }
   };
 
 
@@ -105,10 +123,7 @@ const [loading, setLoading] = useState(false);
   setLoading(true);
 
   try {
-    // Step 1: Upload avatar to ImageBB if a file was selected.
-    // Implement this using your ImageBB upload API.
-    let imageUrl: string | undefined;
-
+    // Step 1: the avatar is uploaded to ImageBB when the file is picked (avatarUrl).
     // Step 2: Register user with Better Auth.
     // SignUpPayload adds the profile fields on top of the default sign-up body.
     type SignUpPayload = Parameters<typeof authClient.signUp.email>[0] & {
@@ -121,7 +136,7 @@ const [loading, setLoading] = useState(false);
       email,
       password,
       name,
-      image: imageUrl,
+      image: avatarUrl ?? undefined,
       callbackURL: "/dashboard",
       bloodGroup,
       district,
@@ -221,7 +236,7 @@ const [loading, setLoading] = useState(false);
                       <path d="m6 9 6-6 6 6" />
                       <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                     </svg>
-                    Upload Photo
+                    {uploading ? "Uploading..." : "Upload Photo"}
                   </button>
                   <span className="text-[11px] leading-4 text-subtle">
                     JPG or PNG, max 2 MB

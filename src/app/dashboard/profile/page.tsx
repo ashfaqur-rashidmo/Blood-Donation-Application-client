@@ -1,10 +1,9 @@
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { requireAuth } from "@/lib/session";
 import { normalizeRole } from "@/data/roles";
 import ProfileForm from "@/components/Dashboard/ProfileForm";
 
 const ProfilePage = async () => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await requireAuth();
 
   return (
     <section>
@@ -13,19 +12,17 @@ const ProfilePage = async () => {
         View your donor details or update them at any time.
       </p>
 
-      {session && (
-        <ProfileForm
-          user={{
-            name: session.user.name,
-            email: session.user.email,
-            image: session.user.image,
-            role: normalizeRole(session.user.role),
-            bloodGroup: session.user.bloodGroup,
-            district: session.user.district,
-            upazila: session.user.upazila,
-          }}
-        />
-      )}
+      <ProfileForm
+        user={{
+          name: session.user.name,
+          email: session.user.email,
+          image: session.user.image,
+          role: normalizeRole(session.user.role),
+          bloodGroup: session.user.bloodGroup,
+          district: session.user.district,
+          upazila: session.user.upazila,
+        }}
+      />
     </section>
   );
 };

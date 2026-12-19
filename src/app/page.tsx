@@ -12,7 +12,7 @@ import AiAgent from "@/components/HomePage/AiAgent";
 const Page = () => {
   return (
     <main className="flex-1">
-      <Navbar />
+      {/* <Navbar /> */}
       <Hero />
       <Statistics />
       <HowItWorks />
@@ -20,7 +20,7 @@ const Page = () => {
       <Features />
       <DonorCTA />
       <Contact />
-      <Footer />
+      {/* <Footer /> */}
       <AiAgent />
     </main>
   );

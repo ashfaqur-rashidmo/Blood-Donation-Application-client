@@ -1,95 +1,72 @@
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
+import { Droplet, Users, Wallet, type LucideIcon } from "lucide-react";
+import { requireAuth } from "@/lib/session";
+import { normalizeRole } from "@/data/roles";
 
-const stats = [
-  { label: "Total Donations", value: "12", note: "+2 this year" },
-  { label: "Pending Requests", value: "3", note: "Awaiting your response" },
-  { label: "Lives Impacted", value: "36", note: "Up to 3 per donation" },
-];
-
-const recentActivity = [
-  {
-    hospital: "Dhaka Medical College Hospital",
-    date: "Dec 12, 2026",
-    status: "Completed",
-  },
-  {
-    hospital: "Square Hospital, Panthapath",
-    date: "Nov 28, 2026",
-    status: "Completed",
-  },
-  {
-    hospital: "Bangabandhu Sheikh Mujib Medical University",
-    date: "Nov 10, 2026",
-    status: "Pending",
-  },
-];
-
-const statusStyles: Record<string, string> = {
-  Completed: "bg-[#E8F5EE] text-[#23865B]",
-  Pending: "bg-[#FDF3E1] text-[#A66A0B]",
+type Stats = {
+  totalDonors: number;
+  totalFunding: number;
+  totalRequests: number;
 };
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+async function getStats(): Promise<Stats> {
+  try {
+    const res = await fetch(`${API_URL}/stats`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Failed to load stats");
+    return (await res.json()) as Stats;
+  } catch {
+    // The API is not running (or failed) - show zeros instead of crashing the page.
+    return { totalDonors: 0, totalFunding: 0, totalRequests: 0 };
+  }
+}
+
+// Admin home: network-wide counters.
+async function AdminHome() {
+  const stats = await getStats();
+
+  const cards: { title: string; value: string; icon: LucideIcon }[] = [
+    { title: "Total Donors", value: stats.totalDonors.toLocaleString(), icon: Users },
+    { title: "Total Funding", value: `৳ ${stats.totalFunding.toLocaleString()}`, icon: Wallet },
+    { title: "Blood Donation Requests", value: stats.totalRequests.toLocaleString(), icon: Droplet },
+  ];
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+      {cards.map(({ title, value, icon: Icon }) => (
+        <div key={title} className="rounded-[10px] border border-line bg-white p-5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC] text-brand">
+            <Icon className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <p className="mt-4 text-2xl leading-8 font-bold text-ink">{value}</p>
+          <p className="mt-1 text-xs leading-4 text-subtle">{title}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const DashBoardHomePage = async () => {
-  const session = await auth.api.getSession({ headers: await headers() });
-  const firstName = session?.user.name.split(" ")[0] ?? "there";
+  const session = await requireAuth();
+  const firstName = session.user.name.split(" ")[0];
+  const role = normalizeRole(session.user.role);
 
   return (
     <div className="space-y-6">
+      {/* Welcome - same for every role */}
       <div>
         <h1 className="text-2xl leading-8 font-bold text-ink">
           Welcome back, {firstName}
         </h1>
         <p className="mt-1 text-sm leading-5 text-subtle">
-          Here is a summary of your donor activity.
+          {role === "admin"
+            ? "Here is an overview of the BloodLink network."
+            : "Here is a summary of your donor activity."}
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-[10px] border border-line bg-white p-5"
-          >
-            <p className="text-2xl leading-8 font-bold text-ink">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-xs leading-4 text-ink">{stat.label}</p>
-            <p className="mt-0.5 text-[11px] leading-4 text-subtle">
-              {stat.note}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="rounded-[10px] border border-line bg-white">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="text-sm font-semibold text-ink">Recent Activity</h2>
-          <span className="text-xs text-subtle">Last 3 donations</span>
-        </div>
-        <ul className="divide-y divide-line">
-          {recentActivity.map((item) => (
-            <li
-              key={item.hospital}
-              className="flex items-center justify-between gap-4 px-5 py-4"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm leading-5 font-medium text-ink">
-                  {item.hospital}
-                </p>
-                <p className="mt-0.5 text-xs leading-4 text-subtle">
-                  {item.date}
-                </p>
-              </div>
-              <span
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] leading-3 font-semibold ${statusStyles[item.status]}`}
-              >
-                {item.status}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Admin sees the network statistics, donors do not. */}
+      {role === "admin" && <AdminHome />}
     </div>
   );
 };

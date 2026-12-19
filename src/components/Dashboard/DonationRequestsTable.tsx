@@ -61,7 +61,7 @@ function formatTime(value: string) {
   return `${String(h).padStart(2, "0")}:${String(minute || 0).padStart(2, "0")} ${suffix}`;
 }
 
-export default function MyDonationRequestsTable() {
+export default function MyDonationRequestsTable({userId,}: {userId: string}) {
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const [requests, setRequests] = useState<DonationRequest[]>([]);
@@ -82,6 +82,7 @@ export default function MyDonationRequestsTable() {
         const params = new URLSearchParams({
           page: String(page),
           limit: String(PAGE_SIZE),
+          userId,
         });
         if (status) params.set("status", status);
 
