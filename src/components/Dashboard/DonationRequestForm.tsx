@@ -45,12 +45,15 @@ type Props = {
   requesterEmail: string;
   // When a request is passed the form edits it instead of creating a new one.
   request?: EditableRequest;
+  // Where to go after saving / cancelling an edit (admin board or donor list).
+  redirectTo?: string;
 };
 
 export default function CreateDonationRequestForm({
   requesterName,
   requesterEmail,
   request,
+  redirectTo = "/dashboard/my-donation-requests",
 }: Props) {
   const router = useRouter();
   const isEdit = Boolean(request);
@@ -101,7 +104,7 @@ export default function CreateDonationRequestForm({
         );
       }
 
-      router.push("/dashboard/my-donation-requests");
+      router.push(isEdit ? redirectTo : "/dashboard/my-donation-requests");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -302,7 +305,7 @@ export default function CreateDonationRequestForm({
         <button
           type="button"
           onClick={() =>
-            router.push(isEdit ? "/dashboard/my-donation-requests" : "/dashboard")
+            router.push(isEdit ? redirectTo : "/dashboard")
           }
           className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
         >

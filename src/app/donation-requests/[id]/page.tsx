@@ -15,7 +15,15 @@ const DonationRequestDetailsPage = async ({
 
   return (
     <section className="mx-auto w-full max-w-[1180px] px-5 py-16">
-      <RequestDetails id={id} backHref="/donation-requests" />
+      <RequestDetails
+        id={id}
+        backHref="/donation-requests"
+        viewer={{
+          id: session.user.id,
+          name: session.user.name,
+          email: session.user.email,
+        }}
+      />
     </section>
   );
 };

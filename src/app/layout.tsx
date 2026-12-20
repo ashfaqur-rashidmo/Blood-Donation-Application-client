@@ -38,7 +38,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink antialiased">
+      <body
+        // Browser extensions (Grammarly, etc.) add attributes to <body> before hydration.
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-paper text-ink antialiased"
+      >
   
         <Navbar user={user} />
         {children}

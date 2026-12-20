@@ -31,19 +31,26 @@ export type RequestDetailsData = {
   donationTime: string;
   requestMessage?: string;
   status: string;
-  requester?: { name: string; email: string };
+  requester?: { userId?: string; name: string; email: string };
   donor?: { name: string; email: string } | null;
 };
+
+export type Viewer = { id: string; name: string; email: string };
 
 export default function RequestDetails({
   id,
   backHref,
+  viewer,
 }: {
   id: string;
   backHref?: string;
+  viewer: Viewer;
 }) {
   const [request, setRequest] = useState<RequestDetailsData | null>(null);
   const [error, setError] = useState("");
+  const [donateOpen, setDonateOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [actionError, setActionError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,6 +72,40 @@ export default function RequestDetails({
     load();
     return () => controller.abort();
   }, [id]);
+
+  // Confirm donation: pending -> inprogress and this user becomes the donor.
+  async function confirmDonation() {
+    setSubmitting(true);
+    setActionError("");
+
+    try {
+      const res = await fetch(`${API_URL}/donation-request/${id}/assign`, {
+        method: "PATCH",
+        credentials: "include",
+      });
+      const body = await res.json().catch(() => ({}));
+
+      if (!res.ok) throw new Error(body.message || "Could not confirm the donation");
+
+      setRequest((prev) =>
+        prev
+          ? {
+              ...prev,
+              status: "inprogress",
+              donor: { name: viewer.name, email: viewer.email },
+            }
+          : prev,
+      );
+      setDonateOpen(false);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const canDonate =
+    request?.status === "pending" && request.requester?.userId !== viewer.id;
 
   return (
     <div className="max-w-[720px]">
@@ -118,6 +159,81 @@ export default function RequestDetails({
               </div>
             ))}
           </dl>
+
+          {canDonate && (
+            <button
+              type="button"
+              onClick={() => setDonateOpen(true)}
+              className="mt-5 inline-flex h-10 items-center rounded-md bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+            >
+              Donate
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Donate confirmation modal */}
+      {donateOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-5">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="donate-title"
+            className="w-full max-w-[400px] rounded-xl bg-white p-6 shadow-xl"
+          >
+            <h2 id="donate-title" className="text-base font-semibold text-ink">
+              Confirm Donation
+            </h2>
+            <p className="mt-1 text-sm leading-5 text-subtle">
+              You will be registered as the donor and the request moves to In
+              Progress.
+            </p>
+
+            <div className="mt-4 space-y-4">
+              <label className="block text-[13px] leading-4 font-medium text-ink">
+                Donor name
+                <input
+                  type="text"
+                  value={viewer.name}
+                  readOnly
+                  className="mt-1 h-10 w-full cursor-not-allowed rounded-md border border-line bg-paper px-3 text-sm text-ink"
+                />
+              </label>
+              <label className="block text-[13px] leading-4 font-medium text-ink">
+                Donor email
+                <input
+                  type="email"
+                  value={viewer.email}
+                  readOnly
+                  className="mt-1 h-10 w-full cursor-not-allowed rounded-md border border-line bg-paper px-3 text-sm text-ink"
+                />
+              </label>
+            </div>
+
+            {actionError && (
+              <p role="alert" className="mt-3 text-sm text-brand">
+                {actionError}
+              </p>
+            )}
+
+            <div className="mt-5 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setDonateOpen(false)}
+                className="h-9 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink hover:bg-paper"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDonation}
+                disabled={submitting}
+                className="h-9 rounded-md bg-brand px-4 text-[13px] font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitting ? "Confirming..." : "Confirm Donation"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

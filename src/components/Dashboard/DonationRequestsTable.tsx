@@ -314,7 +314,7 @@ export default function MyDonationRequestsTable({
                       {canManage && (
                         <>
                           <Link
-                            href={`/dashboard/donation-requests/${request._id}/edit`}
+                            href={`/dashboard/donation-requests/${request._id}/edit?from=${all ? "all" : "mine"}`}
                             aria-label={`Edit request for ${request.recipientName}`}
                             className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
                           >
