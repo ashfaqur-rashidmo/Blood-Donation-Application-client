@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/sidebar";
 import { roleLabel, type Role } from "@/data/roles";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 export type SidebarUser = {
   name: string;
@@ -62,8 +63,11 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
     setSigningOut(true);
     try {
       await authClient.signOut();
+      toast.success("Logged out successfully");
       router.push("/login");
       router.refresh();
+    } catch {
+      toast.error("Could not log out. Please try again.");
     } finally {
       setSigningOut(false);
     }

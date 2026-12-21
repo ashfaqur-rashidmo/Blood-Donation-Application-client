@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { districts } from "@/data/bd-locations";
 import { API_URL, bloodGroups } from "@/lib/Extra-Data";
+import { toast } from "sonner";
 
 
 
@@ -104,10 +105,17 @@ export default function CreateDonationRequestForm({
         );
       }
 
+      toast.success(
+        isEdit
+          ? "Donation request updated successfully"
+          : "Donation request created successfully"
+      );
       router.push(isEdit ? redirectTo : "/dashboard/my-donation-requests");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setError(message);
+      toast.error(message);
       setLoading(false);
     }
   }

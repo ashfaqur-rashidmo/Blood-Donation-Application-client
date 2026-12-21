@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { API_URL } from "@/lib/Extra-Data";
 import { formatDate, formatTime } from "@/lib/format";
 
@@ -87,6 +88,7 @@ export default function RequestDetails({
 
       if (!res.ok) throw new Error(body.message || "Could not confirm the donation");
 
+      toast.success("You are now the donor for this request");
       setRequest((prev) =>
         prev
           ? {
@@ -98,7 +100,9 @@ export default function RequestDetails({
       );
       setDonateOpen(false);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setActionError(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }

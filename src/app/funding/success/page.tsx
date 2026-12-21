@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { requireAuth } from "@/lib/session";
 import { stripe } from "@/lib/stripe";
 import { API_URL } from "@/lib/Extra-Data";
+import FundingResultToast from "@/components/Funding/FundingResultToast";
 
 const FundingSuccessPage = async ({
   searchParams,
@@ -50,6 +51,7 @@ const FundingSuccessPage = async ({
 
   return (
     <section className="w-full py-20">
+      <FundingResultToast ok={ok} message={message} />
       <div className="mx-auto w-full max-w-[520px] px-5 text-center">
         <span
           className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -147,9 +148,16 @@ export default function MyDonationRequestsTable({
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || "Failed to update status");
+      toast.success(
+        nextStatus === "done"
+          ? "Donation marked as done"
+          : "Donation request canceled"
+      );
       setRefreshKey((key) => key + 1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setError(message);
+      toast.error(message);
     } finally {
       setBusyId(null);
     }
@@ -165,10 +173,13 @@ export default function MyDonationRequestsTable({
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || "Failed to delete request");
+      toast.success("Donation request deleted");
       setDeleteTarget(null);
       setRefreshKey((key) => key + 1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setError(message);
+      toast.error(message);
     } finally {
       setBusyId(null);
     }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
+import { Toaster } from "sonner";
 import "./globals.css";
 import Navbar from "@/components/HomePage/Navbar";
 import { auth } from "@/lib/auth";
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar user={user} />
         {children}
         <Footer />
+        <Toaster richColors position="top-right" />
         </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 const PRESETS = [100, 500, 1000, 2000];
 
@@ -29,6 +30,7 @@ export default function GiveFundButton() {
       window.location.href = data.url; // Stripe Checkout
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
       setLoading(false);
     }
   }
