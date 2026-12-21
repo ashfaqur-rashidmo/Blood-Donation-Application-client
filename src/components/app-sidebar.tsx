@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   Droplet,
+  LayoutDashboard,
   FilePlus2,
   Files,
   LogOut,
@@ -44,6 +45,9 @@ type NavLink = {
 
 // One place to control which link belongs to which role.
 const navLinks: NavLink[] = [
+  // Everyone
+  { label: "Overview", href: "/dashboard", icon: LayoutDashboard, roles: ["donor", "admin", "volunteer"] },
+
   // Donor dashboard
   { label: "My Requests", href: "/dashboard/my-donation-requests", icon: Files, roles: ["donor"] },
   { label: "Create Request", href: "/dashboard/create-donation-request", icon: FilePlus2, roles: ["donor"] },
@@ -116,8 +120,10 @@ export function AppSidebar({ user }: { user: SidebarUser }) {
               {visibleLinks.map((link) => {
                 const Icon = link.icon;
                 const active =
-                  pathname === link.href ||
-                  pathname.startsWith(`${link.href}/`);
+                  link.href === "/dashboard"
+                    ? pathname === "/dashboard"
+                    : pathname === link.href ||
+                      pathname.startsWith(`${link.href}/`);
 
                 return (
                   <SidebarMenuItem key={link.href}>

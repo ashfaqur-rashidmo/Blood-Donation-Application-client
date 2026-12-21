@@ -1,6 +1,7 @@
 import { Droplet, Users, Wallet, type LucideIcon } from "lucide-react";
 import { requireAuth } from "@/lib/session";
 import { normalizeRole } from "@/data/roles";
+import DonationRequestsChart from "@/components/Dashboard/DonationRequestsChart";
 import DonationRequestsTable from "@/components/Dashboard/DonationRequestsTable";
 
 type Stats = {
@@ -33,16 +34,20 @@ async function AdminHome() {
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-      {cards.map(({ title, value, icon: Icon }) => (
-        <div key={title} className="rounded-[10px] border border-line bg-white p-5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC] text-brand">
-            <Icon className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <p className="mt-4 text-2xl leading-8 font-bold text-ink">{value}</p>
-          <p className="mt-1 text-xs leading-4 text-subtle">{title}</p>
-        </div>
-      ))}
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+        {cards.map(({ title, value, icon: Icon }) => (
+          <div key={title} className="rounded-[10px] border border-line bg-white p-5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC] text-brand">
+              <Icon className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <p className="mt-4 text-2xl leading-8 font-bold text-ink">{value}</p>
+            <p className="mt-1 text-xs leading-4 text-subtle">{title}</p>
+          </div>
+        ))}
+      </div>
+
+      <DonationRequestsChart />
     </div>
   );
 }
