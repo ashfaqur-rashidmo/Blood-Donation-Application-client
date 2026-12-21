@@ -19,10 +19,11 @@ export default function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease: "easeOut", delay }}
+      // Same markup on server and client; reduced motion only removes the animation time.
+      transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut", delay }}
     >
       {children}
     </motion.div>

@@ -20,7 +20,8 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/donation-requests", label: "Donation Requests" },
   { href: "/donors", label: "Search Donors" },
-  { href: "/funding", label: "Funding" },
+  // Funding is a private page, so the link only shows after login.
+  { href: "/funding", label: "Funding", requiresAuth: true },
 ];
 
 export type NavbarUser = {
@@ -69,7 +70,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
 
         {/* Desktop links */}
         <div className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
+          {(user ? navLinks : navLinks.filter((link) => !link.requiresAuth)).map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -164,7 +165,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
         {menuOpen && (
           <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-[10px] border border-line bg-card p-2 shadow-lg lg:hidden">
             <div className="flex flex-col">
-              {navLinks.map((link) => (
+              {(user ? navLinks : navLinks.filter((link) => !link.requiresAuth)).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -182,6 +183,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
 
             <div className="mt-2 border-t border-line pt-2 sm:hidden">
               {user ? (
+                <>
                 <Link
                   href="/dashboard"
                   onClick={closeMenu}
@@ -201,6 +203,18 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
                   )}
                   {user.name}
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    handleLogout();
+                  }}
+                  className="mt-1 flex h-9 w-full items-center justify-center gap-2 rounded-[10px] text-sm font-semibold text-brand transition-colors hover:bg-paper"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Log out
+                </button>
+                </>
               ) : (
                 <Link
                   href="/login"
