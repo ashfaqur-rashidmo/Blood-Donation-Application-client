@@ -13,11 +13,11 @@ const client =
   new MongoClient(process.env.MONGODB_URI as string, {
     // Fail in 10s instead of 30s when Atlas is unreachable / not allowlisted.
     serverSelectionTimeoutMS: 10_000,
-    // Vercel runs many small instances and the Atlas M0 cluster caps connections,
-    // so keep every instance's pool tiny and close idle sockets.
-    maxPoolSize: 5,
+    // Vercel runs many small instances and the Atlas M0 cluster caps connections:
+    // one shared client per instance with a tiny pool and short idle timeout.
+    maxPoolSize: 2,
     minPoolSize: 0,
-    maxIdleTimeMS: 60_000,
+    maxIdleTimeMS: 30_000,
   });
 globalForMongo.mongoClient = client;
 

@@ -212,7 +212,7 @@ const [loading, setLoading] = useState(false);
                 <input
                   type="email"
                   name="email"
-                  placeholder="nusrat.jahan@bloodlink.org"
+                  placeholder="nusrtajahan@gmail.com"
                   className={fieldClass}
                 />
               </label>

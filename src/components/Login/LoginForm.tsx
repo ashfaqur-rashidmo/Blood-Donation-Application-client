@@ -108,7 +108,7 @@ export default function LoginForm() {
                   <input
                     type="email"
                     name="email"
-                    placeholder="nusrat.jahan@bloodlink.org"
+                    placeholder="nusrtajahan@gmail.com"
                     className={inputClass}
                   />
                 </span>
