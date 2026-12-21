@@ -4,7 +4,18 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins"
 
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+// Reuse one MongoClient between invocations (important on Vercel/serverless,
+// where every cold start would otherwise open a new connection).
+const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
+
+const client =
+  globalForMongo.mongoClient ??
+  new MongoClient(process.env.MONGODB_URI as string, {
+    // Fail in 10s instead of 30s when Atlas is unreachable / not allowlisted.
+    serverSelectionTimeoutMS: 10_000,
+  });
+globalForMongo.mongoClient = client;
+
 const db = client.db("blood-donation-app");
 
 // The Express API verifies these two values, so both apps must agree on them.
