@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { Menu, Moon, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -37,21 +39,13 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
           onClick={closeMenu}
           className="flex shrink-0 items-center gap-2"
         >
-          <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-brand">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.1}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[18px] w-[18px] text-white"
-              aria-hidden="true"
-            >
-              <path d="M12 21.3a6.4 6.4 0 0 0 6.4-6.4c0-1.9-.9-3.6-2.8-5.2-1.7-1.4-3-3.3-3.6-5.6-.6 2.3-2 4.2-3.6 5.6-1.9 1.6-2.8 3.3-2.8 5.2A6.4 6.4 0 0 0 12 21.3Z" />
-              <path d="M9.4 15.2c.5 1.5 1.4 2.3 2.6 2.3s2.1-.8 2.6-2.3" />
-            </svg>
-          </span>
+          <Image
+            src="/Logo.png"
+            alt="BloodLink logo"
+            width={34}
+            height={34}
+            className="h-[34px] w-[34px] rounded-[10px]"
+          />
           <span className="text-base font-bold text-ink">BloodLink</span>
         </Link>
 
@@ -79,18 +73,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
             aria-label="Toggle theme"
             className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink sm:flex"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[18px] w-[18px]"
-              aria-hidden="true"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-            </svg>
+            <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
 
           {user ? (
@@ -140,29 +123,9 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
             className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink lg:hidden"
           >
             {menuOpen ? (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                className="h-[18px] w-[18px]"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <X className="h-[18px] w-[18px]" aria-hidden="true" />
             ) : (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                className="h-[18px] w-[18px]"
-                aria-hidden="true"
-              >
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
             )}
           </button>
         </div>

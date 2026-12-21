@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { toast } from "sonner";
+import { ChevronDown, Download, Search } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { API_URL, bloodGroups } from "@/lib/Extra-Data";
 
@@ -17,18 +19,10 @@ const fieldClass =
   "h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink focus:border-brand focus:outline-none";
 
 const chevron = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
+  <ChevronDown
     className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
+  />
 );
 
 export default function DonorSearch() {
@@ -37,6 +31,50 @@ export default function DonorSearch() {
   const [donors, setDonors] = useState<Donor[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [filters, setFilters] = useState({ bloodGroup: "", district: "", upazila: "" });
+  const [downloading, setDownloading] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  // Export the results block as a PDF (html2pdf.js = html -> canvas -> pdf).
+  async function downloadPdf() {
+    const element = resultsRef.current;
+    if (!element) return;
+
+    setDownloading(true);
+    try {
+      // html2pdf.js needs the browser, so load it only when the button is clicked.
+      const html2pdf = (await import("html2pdf.js")).default;
+
+      await html2pdf()
+        .set({
+          margin: [10, 10, 12, 10],
+          filename: `bloodlink-donors-${new Date().toISOString().slice(0, 10)}.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            // html2canvas cannot read the modern lab()/oklab() colors used by the
+            // theme, so the cloned document is switched to plain hex colors.
+            onclone: (doc: Document) => {
+              const style = doc.createElement("style");
+              style.textContent =
+                ":root{--border:#e5e5e5;--ring:#b3b3b3;--input:#e5e5e5;--background:#ffffff;--foreground:#24252b;--muted:#f5f5f5;--muted-foreground:#6e717c;} *{outline-color:#b3b3b3 !important;}";
+              doc.head.appendChild(style);
+            },
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          // Valid html2pdf option that is missing from @types/html2pdf.js.
+          ...{ pagebreak: { mode: ["css", "legacy"], avoid: "li" } },
+        })
+        .from(element)
+        .save();
+    } catch {
+      toast.error("Could not generate the PDF. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   async function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,6 +86,9 @@ export default function DonorSearch() {
     if (bloodGroup) params.set("bloodGroup", bloodGroup);
     if (district) params.set("district", district);
     if (upazila) params.set("upazila", upazila);
+
+    // Remember the chosen filters so they can be printed in the PDF.
+    setFilters({ bloodGroup, district, upazila });
 
     setLoading(true);
     setError("");
@@ -134,10 +175,7 @@ export default function DonorSearch() {
               disabled={loading}
               className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              <Search className="h-4 w-4" aria-hidden="true" />
               {loading ? "Searching..." : "Search Donors"}
             </button>
           </div>
@@ -158,11 +196,47 @@ export default function DonorSearch() {
       ) : donors.length === 0 ? (
         <p className="mt-8 text-sm text-subtle">No donors found for this search.</p>
       ) : (
-        <>
-          <p className="mt-8 text-xs text-subtle">
-            {donors.length} donor{donors.length === 1 ? "" : "s"} found
-          </p>
-          <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-subtle">
+              {donors.length} donor{donors.length === 1 ? "" : "s"} found
+            </p>
+            <button
+              type="button"
+              onClick={downloadPdf}
+              disabled={downloading}
+              className="inline-flex h-8 items-center gap-2 rounded-md border border-line bg-white px-3 text-xs font-medium text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              {downloading ? "Generating PDF..." : "Download PDF"}
+            </button>
+          </div>
+
+          {/* This block is what gets exported to the PDF */}
+          <div ref={resultsRef} className="rounded-xl bg-white p-4">
+            <div className="mb-4 border-b border-line pb-3">
+              <p className="text-sm font-semibold text-ink">
+                BloodLink - Donor Search Results
+              </p>
+              <p className="mt-0.5 text-xs leading-5 text-subtle">
+                {[
+                  filters.bloodGroup && `Blood group: ${filters.bloodGroup}`,
+                  filters.district && `District: ${filters.district}`,
+                  filters.upazila && `Upazila: ${filters.upazila}`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || "All donors"}
+                {" · "}
+                Generated{" "}
+                {new Date().toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </p>
+            </div>
+
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {donors.map((donor) => (
               <li
                 key={donor.id}
@@ -181,22 +255,25 @@ export default function DonorSearch() {
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-ink">
+                  <p className="text-sm leading-5 font-semibold break-words text-ink">
                     {donor.name}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-2 text-xs text-subtle">
+                  <p className="mt-1 flex flex-wrap items-center gap-2 text-xs leading-5 text-subtle">
                     {donor.bloodGroup && (
                       <span className="inline-flex rounded-full bg-[#FFEDEC] px-2 py-0.5 font-semibold text-brand">
                         {donor.bloodGroup}
                       </span>
                     )}
-                    {[donor.upazila, donor.district].filter(Boolean).join(", ") || "Location not set"}
+                    <span className="break-words">
+                      {[donor.upazila, donor.district].filter(Boolean).join(", ") || "Location not set"}
+                    </span>
                   </p>
                 </div>
               </li>
             ))}
           </ul>
-        </>
+          </div>
+        </div>
       )}
     </div>
   );

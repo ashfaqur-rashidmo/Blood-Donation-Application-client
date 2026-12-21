@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 const inputClass =
@@ -103,19 +104,7 @@ export default function LoginForm() {
               <label className="block text-xs leading-4 font-semibold text-ink">
                 Email address
                 <span className="relative mt-2 block">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={iconClass}
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </svg>
+                  <Mail className={iconClass} aria-hidden="true" />
                   <input
                     type="email"
                     name="email"
@@ -128,19 +117,7 @@ export default function LoginForm() {
               <label className="mt-4 block text-xs leading-4 font-semibold text-ink">
                 Password
                 <span className="relative mt-2 block">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={iconClass}
-                    aria-hidden="true"
-                  >
-                    <rect x="4" y="11" width="16" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                  </svg>
+                  <Lock className={iconClass} aria-hidden="true" />
                   <input
                     type={showPassword ? "text" : "password"}
                     name="password"
@@ -153,30 +130,11 @@ export default function LoginForm() {
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     className="absolute top-1/2 right-3 -translate-y-1/2 text-subtle hover:text-ink"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    >
-                      {showPassword ? (
-                        <>
-                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </>
-                      ) : (
-                        <>
-                          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
-                          <path d="M6.61 6.61A18.15 18.15 0 0 0 2 12s3.5 7 10 7a9.12 9.12 0 0 0 4.24-1" />
-                          <path d="M10.58 10.58a2 2 0 0 0 2.83 2.83" />
-                          <path d="m2 2 20 20" />
-                        </>
-                      )}
-                    </svg>
+                    {showPassword ? (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </button>
                 </span>
               </label>

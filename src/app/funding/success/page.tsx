@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { requireAuth } from "@/lib/session";
 import { stripe } from "@/lib/stripe";
 import { API_URL } from "@/lib/Extra-Data";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import FundingResultToast from "@/components/Funding/FundingResultToast";
 
 const FundingSuccessPage = async ({
@@ -59,15 +60,9 @@ const FundingSuccessPage = async ({
           }`}
         >
           {ok ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">
-              <path d="m5 13 4 4L19 7" />
-            </svg>
+            <CircleCheck className="h-7 w-7" aria-hidden="true" />
           ) : (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="h-7 w-7" aria-hidden="true">
-              <path d="M12 8v5" />
-              <path d="M12 17h.01" />
-              <circle cx="12" cy="12" r="9" />
-            </svg>
+            <CircleAlert className="h-7 w-7" aria-hidden="true" />
           )}
         </span>
 

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { roleLabel, type Role } from "@/data/roles";
 import { toast } from "sonner";
@@ -15,18 +16,10 @@ const fieldClass =
   "mt-1 h-10 w-full rounded-md border border-line bg-paper px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none disabled:cursor-not-allowed disabled:text-subtle";
 
 const chevron = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
+  <ChevronDown
     className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
+  />
 );
 
 type ProfileUser = {

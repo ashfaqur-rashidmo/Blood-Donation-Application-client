@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -316,10 +317,7 @@ export default function MyDonationRequestsTable({
                         aria-label={`View request for ${request.recipientName}`}
                         className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
                       >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
-                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
 
                       {canManage && (
@@ -329,9 +327,7 @@ export default function MyDonationRequestsTable({
                             aria-label={`Edit request for ${request.recipientName}`}
                             className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink"
                           >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
-                              <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                            </svg>
+                            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
 
                           <button
@@ -340,13 +336,7 @@ export default function MyDonationRequestsTable({
                             aria-label={`Delete request for ${request.recipientName}`}
                             className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-brand transition-colors hover:bg-[#FFEDEC]"
                           >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5" aria-hidden="true">
-                              <path d="M3 6h18" />
-                              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
-                              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                              <path d="M10 11v6" />
-                              <path d="M14 11v6" />
-                            </svg>
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </>
                       )}

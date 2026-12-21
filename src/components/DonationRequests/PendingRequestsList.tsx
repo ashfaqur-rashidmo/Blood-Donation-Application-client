@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ChevronDown, Clock, MapPin, Search } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { API_URL, bloodGroups } from "@/lib/Extra-Data";
 import { formatDate, formatTime } from "@/lib/format";
@@ -26,18 +27,10 @@ const fieldClass =
 const labelClass = "mb-2 block text-xs leading-4 font-semibold text-ink";
 
 const chevron = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
+  <ChevronDown
     className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
+  />
 );
 
 export default function PendingRequestsList() {
@@ -110,19 +103,10 @@ export default function PendingRequestsList() {
           <label className="sm:col-span-2 lg:col-span-1">
             <span className={labelClass}>Search hospital or recipient</span>
             <span className="relative block">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
+              <Search
                 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-subtle"
                 aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              />
               <input
                 type="search"
                 value={search}
@@ -219,17 +203,11 @@ export default function PendingRequestsList() {
 
               <div className="mt-3 space-y-1 text-xs leading-5 text-subtle">
                 <p className="flex items-center gap-1.5">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
+                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {request.recipientUpazila}, {request.recipientDistrict}
                 </p>
                 <p className="flex items-center gap-1.5">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 3" />
-                  </svg>
+                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {formatDate(request.donationDate)} · {formatTime(request.donationTime)}
                 </p>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { EllipsisVertical } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -223,16 +224,7 @@ export default function AllUsersTable() {
                         disabled={busyId === user.id}
                         className="flex h-7 w-7 items-center justify-center rounded-md border border-line text-subtle transition-colors hover:bg-paper hover:text-ink disabled:opacity-50"
                       >
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          className="h-4 w-4"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="5" r="1.6" />
-                          <circle cx="12" cy="12" r="1.6" />
-                          <circle cx="12" cy="19" r="1.6" />
-                        </svg>
+                        <EllipsisVertical className="h-4 w-4" aria-hidden="true" />
                       </button>
 
                       {openMenuId === user.id && (

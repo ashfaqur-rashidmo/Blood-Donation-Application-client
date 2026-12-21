@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MessageSquareText, Send } from "lucide-react";
 import { API_URL } from "@/lib/Extra-Data";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -135,10 +136,7 @@ export default function AiAgent() {
               aria-label="Send message"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
-                <path d="m22 2-7 20-4-9-9-4Z" />
-                <path d="M22 2 11 13" />
-              </svg>
+              <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
 
@@ -155,11 +153,7 @@ export default function AiAgent() {
         aria-expanded={open}
         className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-brand px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(198,40,61,0.3)] transition-colors hover:bg-brand-dark"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          <path d="M13 8H7" />
-          <path d="M17 12H7" />
-        </svg>
+        <MessageSquareText className="h-4 w-4" aria-hidden="true" />
         BloodLink Assistant
       </button>
     </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { ArrowRight, Calendar, MapPin } from "lucide-react";
 
 export type BloodRequest = {
   id: string;
@@ -42,22 +42,6 @@ const requests: BloodRequest[] = [
   },
 ];
 
-const mapPinIcon: ReactNode = (
-  <>
-    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-    <circle cx="12" cy="10" r="3" />
-  </>
-);
-
-const calendarIcon: ReactNode = (
-  <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M3 10h18" />
-  </>
-);
-
 function RequestCard({ request }: { request: BloodRequest }) {
   return (
     <li className="flex flex-col rounded-[10px] border border-line bg-white p-5">
@@ -74,33 +58,11 @@ function RequestCard({ request }: { request: BloodRequest }) {
 
       <div className="mt-3 space-y-1 text-[13px] leading-5 text-subtle">
         <p className="flex items-center gap-2">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-3.5 w-3.5 shrink-0"
-            aria-hidden="true"
-          >
-            {mapPinIcon}
-          </svg>
+          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {request.location}
         </p>
         <p className="flex items-center gap-2">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-3.5 w-3.5 shrink-0"
-            aria-hidden="true"
-          >
-            {calendarIcon}
-          </svg>
+          <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {request.date}
         </p>
       </div>
@@ -144,19 +106,7 @@ export default function UrgentRequests() {
             className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-paper"
           >
             View All Requests
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-4 w-4"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 

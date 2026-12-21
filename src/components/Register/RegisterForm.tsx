@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ChevronDown, Eye, EyeOff, Upload, UserRound } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
@@ -15,46 +16,18 @@ const fieldClass =
 const labelClass = "block text-[13px] leading-4 font-medium text-ink";
 
 const chevron = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
+  <ChevronDown
     className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
+  />
 );
 
-const eye = (off: boolean) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="h-4 w-4"
-    aria-hidden="true"
-  >
-    {off ? (
-      <>
-        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-        <circle cx="12" cy="12" r="3" />
-      </>
-    ) : (
-      <>
-        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19" />
-        <path d="M6.61 6.61A18.15 18.15 0 0 0 2 12s3.5 7 10 7a9.12 9.12 0 0 0 4.24-1" />
-        <path d="M10.58 10.58a2 2 0 0 0 2.83 2.83" />
-        <path d="m2 2 20 20" />
-      </>
-    )}
-  </svg>
-);
+const eye = (off: boolean) =>
+  off ? (
+    <Eye className="h-4 w-4" aria-hidden="true" />
+  ) : (
+    <EyeOff className="h-4 w-4" aria-hidden="true" />
+  );
 
 export default function RegisterForm() {
   const [avatar, setAvatar] = useState<string | null>(null);
@@ -189,19 +162,7 @@ const [loading, setLoading] = useState(false);
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-6 w-6"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 21a8 8 0 0 1 16 0" />
-                  </svg>
+                  <UserRound className="h-6 w-6" aria-hidden="true" />
                 )}
               </span>
 
@@ -222,20 +183,7 @@ const [loading, setLoading] = useState(false);
                     onClick={() => fileInput.current?.click()}
                     className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-3.5 w-3.5"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 17V3" />
-                      <path d="m6 9 6-6 6 6" />
-                      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-                    </svg>
+                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                     {uploading ? "Uploading..." : "Upload Photo"}
                   </button>
                   <span className="text-[11px] leading-4 text-subtle">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { API_URL, bloodGroups } from "@/lib/Extra-Data";
 import { toast } from "sonner";
@@ -14,18 +15,10 @@ const fieldClass =
 const labelClass = "mb-2 block text-xs leading-4 font-semibold text-ink";
 
 const chevron = (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
+  <ChevronDown
     className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-subtle"
     aria-hidden="true"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
+  />
 );
 
 export type EditableRequest = {
