@@ -33,6 +33,7 @@ export default function DonorSearch() {
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({ bloodGroup: "", district: "", upazila: "" });
   const [downloading, setDownloading] = useState(false);
+  const [generatedDate, setGeneratedDate] = useState("");
   const resultsRef = useRef<HTMLDivElement>(null);
 
   // Export the results block as a PDF (html2pdf.js = html -> canvas -> pdf).
@@ -97,6 +98,7 @@ export default function DonorSearch() {
       const res = await fetch(`${API_URL}/donors?${params}`);
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || "Search failed");
+      setGeneratedDate(new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
       setDonors(body);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -228,11 +230,7 @@ export default function DonorSearch() {
                   .join(" · ") || "All donors"}
                 {" · "}
                 Generated{" "}
-                {new Date().toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
+                {generatedDate}
               </p>
             </div>
 
