@@ -116,7 +116,7 @@ export default function CreateDonationRequestForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-[820px] rounded-xl border border-line bg-white p-6 sm:p-8"
+      className="w-full max-w-[820px] rounded-xl border border-line bg-card p-6 sm:p-8"
       noValidate
     >
       {/* Requester information */}
@@ -308,7 +308,7 @@ export default function CreateDonationRequestForm({
           onClick={() =>
             router.push(isEdit ? redirectTo : "/dashboard")
           }
-          className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+          className="inline-flex h-9 items-center rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
         >
           Cancel
         </button>

@@ -166,7 +166,7 @@ export default function RequestDetails({
       {!error && !request && <p className="mt-4 text-sm text-subtle">Loading...</p>}
 
       {request && (
-        <div className="mt-4 rounded-xl border border-line bg-white p-6">
+        <div className="mt-4 rounded-xl border border-line bg-card p-6">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
@@ -273,7 +273,7 @@ export default function RequestDetails({
             role="dialog"
             aria-modal="true"
             aria-labelledby="donate-title"
-            className="w-full max-w-[400px] rounded-xl bg-white p-6 shadow-xl"
+            className="w-full max-w-[400px] rounded-xl bg-card p-6 shadow-xl"
           >
             <h2 id="donate-title" className="text-base font-semibold text-ink">
               Confirm Donation
@@ -314,7 +314,7 @@ export default function RequestDetails({
               <button
                 type="button"
                 onClick={() => setDonateOpen(false)}
-                className="h-9 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink hover:bg-paper"
+                className="h-9 rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink hover:bg-paper"
               >
                 Cancel
               </button>

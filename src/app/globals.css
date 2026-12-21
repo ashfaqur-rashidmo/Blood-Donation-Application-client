@@ -7,10 +7,14 @@
 @theme {
   --color-brand: #c6283d;
   --color-brand-dark: #a81f33;
-  --color-ink: #24252b;
-  --color-subtle: #6e717c;
-  --color-line: #eceae9;
-  --color-paper: #faf9f6;
+}
+
+/* BloodLink tokens - values change with the theme (see :root / .dark below). */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
 }
 
 @theme inline {
@@ -57,6 +61,12 @@
 }
 
 :root {
+  /* BloodLink theme tokens (light) */
+  --ink: #24252b;
+  --subtle: #6e717c;
+  --line: #eceae9;
+  --paper: #faf9f6;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -92,6 +102,12 @@
 }
 
 .dark {
+  /* BloodLink theme tokens (dark) */
+  --ink: #ececf1;
+  --subtle: #a1a1ac;
+  --line: #2b2b33;
+  --paper: #101014;
+
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);

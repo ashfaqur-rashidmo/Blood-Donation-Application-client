@@ -24,7 +24,7 @@ const linkColumns = [
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-line bg-white">
+    <footer className="w-full border-t border-line bg-card">
       <div className="mx-auto w-full px-6 pt-12 pb-12">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}

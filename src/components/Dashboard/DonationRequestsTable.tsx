@@ -206,7 +206,7 @@ export default function MyDonationRequestsTable({
                 className={`h-7 rounded-full px-3 text-xs transition-colors ${
                   active
                     ? "bg-brand font-semibold text-white"
-                    : "border border-line bg-white text-ink hover:bg-paper"
+                    : "border border-line bg-card text-ink hover:bg-paper"
                 }`}
               >
                 {tab.label}
@@ -227,7 +227,7 @@ export default function MyDonationRequestsTable({
       )}
 
       {/* Table */}
-      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
+      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-card">
         <table className="w-full min-w-[860px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line text-xs font-semibold text-ink">
@@ -353,7 +353,7 @@ export default function MyDonationRequestsTable({
         <div className="mt-4">
           <Link
             href="/dashboard/my-donation-requests"
-            className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+            className="inline-flex h-9 items-center rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
           >
             View all my requests
           </Link>
@@ -367,7 +367,7 @@ export default function MyDonationRequestsTable({
             type="button"
             onClick={() => goToPage(page - 1)}
             disabled={page <= 1}
-            className="h-8 rounded-md border border-line bg-white px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-8 rounded-md border border-line bg-card px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
           >
             Previous
           </button>
@@ -382,7 +382,7 @@ export default function MyDonationRequestsTable({
                 className={`h-8 w-8 rounded-md text-xs transition-colors ${
                   number === page
                     ? "bg-brand font-semibold text-white"
-                    : "border border-line bg-white text-ink hover:bg-paper"
+                    : "border border-line bg-card text-ink hover:bg-paper"
                 }`}
               >
                 {number}
@@ -392,7 +392,7 @@ export default function MyDonationRequestsTable({
             type="button"
             onClick={() => goToPage(page + 1)}
             disabled={page >= totalPages}
-            className="h-8 rounded-md border border-line bg-white px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-8 rounded-md border border-line bg-card px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
           >
             Next
           </button>
@@ -402,7 +402,7 @@ export default function MyDonationRequestsTable({
       {/* Delete confirmation */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-5">
-          <div role="dialog" aria-modal="true" aria-labelledby="delete-title" className="w-full max-w-[380px] rounded-xl bg-white p-6 shadow-xl">
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-title" className="w-full max-w-[380px] rounded-xl bg-card p-6 shadow-xl">
             <h2 id="delete-title" className="text-base font-semibold text-ink">
               Delete donation request?
             </h2>
@@ -414,7 +414,7 @@ export default function MyDonationRequestsTable({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="h-9 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink hover:bg-paper"
+                className="h-9 rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink hover:bg-paper"
               >
                 Keep it
               </button>

@@ -111,7 +111,7 @@ export default function DonorSearch() {
       {/* Search form */}
       <form
         onSubmit={handleSearch}
-        className="rounded-xl border border-line bg-white p-5 sm:p-6"
+        className="rounded-xl border border-line bg-card p-5 sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block text-xs leading-4 font-semibold text-ink">
@@ -205,7 +205,7 @@ export default function DonorSearch() {
               type="button"
               onClick={downloadPdf}
               disabled={downloading}
-              className="inline-flex h-8 items-center gap-2 rounded-md border border-line bg-white px-3 text-xs font-medium text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-8 items-center gap-2 rounded-md border border-line bg-card px-3 text-xs font-medium text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               {downloading ? "Generating PDF..." : "Download PDF"}
@@ -213,7 +213,7 @@ export default function DonorSearch() {
           </div>
 
           {/* This block is what gets exported to the PDF */}
-          <div ref={resultsRef} className="rounded-xl bg-white p-4">
+          <div ref={resultsRef} className="rounded-xl bg-white p-4 text-[#24252b]">
             <div className="mb-4 border-b border-line pb-3">
               <p className="text-sm font-semibold text-ink">
                 BloodLink - Donor Search Results
@@ -240,7 +240,7 @@ export default function DonorSearch() {
             {donors.map((donor) => (
               <li
                 key={donor.id}
-                className="flex items-center gap-3 rounded-xl border border-line bg-white p-4"
+                className="flex items-center gap-3 rounded-xl border border-line bg-card p-4"
               >
                 {donor.image ? (
                   // eslint-disable-next-line @next/next/no-img-element

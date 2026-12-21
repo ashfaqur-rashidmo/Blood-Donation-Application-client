@@ -45,7 +45,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/donors"
-              className="inline-flex h-[45px] items-center justify-center rounded-[10px] border border-line bg-white px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+              className="inline-flex h-[45px] items-center justify-center rounded-[10px] border border-line bg-card px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
             >
               Find Blood Donors
             </Link>

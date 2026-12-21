@@ -98,7 +98,7 @@ export default function PendingRequestsList() {
   return (
     <div>
       {/* Filters */}
-      <div className="rounded-lg border border-line bg-white p-4">
+      <div className="rounded-lg border border-line bg-card p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_220px_220px]">
           <label className="sm:col-span-2 lg:col-span-1">
             <span className={labelClass}>Search hospital or recipient</span>
@@ -172,12 +172,12 @@ export default function PendingRequestsList() {
           {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
-              className="h-[178px] animate-pulse rounded-lg border border-line bg-white"
+              className="h-[178px] animate-pulse rounded-lg border border-line bg-card"
             />
           ))}
         </div>
       ) : requests.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-line bg-white px-4 py-10 text-center text-sm text-subtle">
+        <p className="mt-6 rounded-lg border border-line bg-card px-4 py-10 text-center text-sm text-subtle">
           No pending donation requests found.
         </p>
       ) : (
@@ -185,7 +185,7 @@ export default function PendingRequestsList() {
           {requests.map((request) => (
             <li
               key={request._id}
-              className="flex flex-col rounded-lg border border-line bg-white p-5"
+              className="flex flex-col rounded-lg border border-line bg-card p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -243,7 +243,7 @@ export default function PendingRequestsList() {
                 setPage((current) => Math.max(1, current - 1));
               }}
               disabled={page <= 1}
-              className="h-8 rounded-md px-3 text-xs text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:text-subtle"
+              className="h-8 rounded-md px-3 text-xs text-ink transition-colors hover:bg-card disabled:cursor-not-allowed disabled:text-subtle"
             >
               Previous
             </button>
@@ -262,7 +262,7 @@ export default function PendingRequestsList() {
                   className={`h-8 w-8 rounded-md text-xs transition-colors ${
                     number === page
                       ? "bg-brand font-semibold text-white"
-                      : "text-ink hover:bg-white"
+                      : "text-ink hover:bg-card"
                   }`}
                 >
                   {number}
@@ -276,7 +276,7 @@ export default function PendingRequestsList() {
                 setPage((current) => Math.min(totalPages, current + 1));
               }}
               disabled={page >= totalPages}
-              className="h-8 rounded-md px-3 text-xs text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:text-subtle"
+              className="h-8 rounded-md px-3 text-xs text-ink transition-colors hover:bg-card disabled:cursor-not-allowed disabled:text-subtle"
             >
               Next
             </button>

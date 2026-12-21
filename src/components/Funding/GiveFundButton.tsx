@@ -53,7 +53,7 @@ export default function GiveFundButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="give-fund-title"
-            className="w-full max-w-[400px] rounded-xl bg-white p-6 shadow-xl"
+            className="w-full max-w-[400px] rounded-xl bg-card p-6 shadow-xl"
           >
             <h2 id="give-fund-title" className="text-base font-semibold text-ink">
               Give Fund
@@ -72,7 +72,7 @@ export default function GiveFundButton() {
                   className={`h-8 rounded-md px-3 text-[13px] transition-colors ${
                     amount === String(value)
                       ? "bg-brand font-semibold text-white"
-                      : "border border-line bg-white text-ink hover:bg-paper"
+                      : "border border-line bg-card text-ink hover:bg-paper"
                   }`}
                 >
                   ৳{value}
@@ -103,7 +103,7 @@ export default function GiveFundButton() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="h-9 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink hover:bg-paper"
+                className="h-9 rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink hover:bg-paper"
               >
                 Cancel
               </button>

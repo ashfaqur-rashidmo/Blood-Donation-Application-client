@@ -41,13 +41,13 @@ const stats: Stat[] = [
 
 export default function Statistics() {
   return (
-    <section aria-label="BloodLink impact statistics" className="w-full bg-white py-10">
+    <section aria-label="BloodLink impact statistics" className="w-full bg-card py-10">
       <div className="mx-auto w-full px-5">
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {stats.map((stat) => (
             <li
               key={stat.label}
-              className="flex h-[125px] flex-col rounded-[10px] border border-line bg-white p-5"
+              className="flex h-[125px] flex-col rounded-[10px] border border-line bg-card p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="text-xs leading-5 text-subtle">{stat.label}</p>

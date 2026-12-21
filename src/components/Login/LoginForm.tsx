@@ -9,7 +9,7 @@ import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 const inputClass =
-  "h-10 w-full rounded-md border border-line bg-white pl-9 pr-9 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none";
+  "h-10 w-full rounded-md border border-line bg-card pl-9 pr-9 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none";
 
 const iconClass =
   "pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-subtle";

@@ -65,7 +65,7 @@ export default function AiAgent() {
         <div
           role="dialog"
           aria-label="BloodLink Assistant"
-          className="flex w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-line bg-white shadow-[0_12px_28px_rgba(36,37,43,0.13)]"
+          className="flex w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-xl border border-line bg-card shadow-[0_12px_28px_rgba(36,37,43,0.13)]"
         >
           <div className="bg-brand px-5 py-4">
             <p className="text-sm font-semibold text-white">BloodLink Assistant</p>
@@ -86,7 +86,7 @@ export default function AiAgent() {
                       key={suggestion}
                       type="button"
                       onClick={() => send(suggestion)}
-                      className="rounded-full border border-line bg-white px-3 py-1.5 text-left text-xs text-ink transition-colors hover:bg-paper"
+                      className="rounded-full border border-line bg-card px-3 py-1.5 text-left text-xs text-ink transition-colors hover:bg-paper"
                     >
                       {suggestion}
                     </button>
@@ -128,7 +128,7 @@ export default function AiAgent() {
               onChange={(event) => setInput(event.target.value)}
               placeholder="Ask about blood donation..."
               aria-label="Message"
-              className="h-9 min-w-0 flex-1 rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+              className="h-9 min-w-0 flex-1 rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
             />
             <button
               type="submit"

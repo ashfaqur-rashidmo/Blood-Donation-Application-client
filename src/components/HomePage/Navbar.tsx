@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Moon, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/theme-toggle";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -32,7 +33,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
 
   return (
     <div className="w-full">
-      <nav className="relative flex h-[60px] w-full items-center justify-between rounded-[10px] border border-[#f1efef] bg-white px-4 sm:px-5 lg:px-6">
+      <nav className="relative flex h-[60px] w-full items-center justify-between rounded-[10px] border border-line bg-card px-4 sm:px-5 lg:px-6">
         {/* Brand */}
         <Link
           href="/"
@@ -68,18 +69,12 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Toggle theme"
-            className="hidden h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink sm:flex"
-          >
-            <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
-          </button>
+          <ThemeToggle />
 
           {user ? (
             <Link
               href="/dashboard"
-              className="hidden items-center gap-2 rounded-[10px] border border-[#eceae9] bg-white py-1 pr-3 pl-1 transition-colors hover:bg-[#faf9f6] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-[10px] border border-line bg-card py-1 pr-3 pl-1 transition-colors hover:bg-paper sm:inline-flex"
             >
               {user.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -101,7 +96,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
             <>
               <Link
                 href="/login"
-                className="hidden h-9 items-center rounded-[10px] border border-[#eceae9] bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6] sm:inline-flex"
+                className="hidden h-9 items-center rounded-[10px] border border-line bg-card px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-paper sm:inline-flex"
               >
                 Login
               </Link>
@@ -120,7 +115,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-subtle transition-colors hover:bg-[#faf9f6] hover:text-ink lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-card text-subtle transition-colors hover:bg-paper hover:text-ink lg:hidden"
           >
             {menuOpen ? (
               <X className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -132,7 +127,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-[10px] border border-[#eceae9] bg-white p-2 shadow-lg lg:hidden">
+          <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-[10px] border border-line bg-card p-2 shadow-lg lg:hidden">
             <div className="flex flex-col">
               {navLinks.map((link) => (
                 <Link
@@ -142,7 +137,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive(link.href)
                       ? "bg-brand/5 text-brand"
-                      : "text-subtle hover:bg-[#faf9f6] hover:text-ink"
+                      : "text-subtle hover:bg-paper hover:text-ink"
                   }`}
                 >
                   {link.label}
@@ -150,12 +145,12 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
               ))}
             </div>
 
-            <div className="mt-2 border-t border-[#f1efef] pt-2 sm:hidden">
+            <div className="mt-2 border-t border-line pt-2 sm:hidden">
               {user ? (
                 <Link
                   href="/dashboard"
                   onClick={closeMenu}
-                  className="flex h-9 items-center justify-center gap-2 rounded-[10px] border border-[#eceae9] bg-white text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6]"
+                  className="flex h-9 items-center justify-center gap-2 rounded-[10px] border border-line bg-card text-sm font-semibold text-ink transition-colors hover:bg-paper"
                 >
                   {user.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -175,7 +170,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="flex h-9 items-center justify-center rounded-[10px] border border-[#eceae9] bg-white text-sm font-semibold text-ink transition-colors hover:bg-[#faf9f6]"
+                  className="flex h-9 items-center justify-center rounded-[10px] border border-line bg-card text-sm font-semibold text-ink transition-colors hover:bg-paper"
                 >
                   Login
                 </Link>

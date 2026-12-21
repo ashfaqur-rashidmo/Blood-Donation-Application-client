@@ -136,7 +136,7 @@ const [loading, setLoading] = useState(false);
 };
 
   return (
-    <section className="w-full bg-white py-16">
+    <section className="w-full bg-card py-16">
       <div className="mx-auto w-full max-w-[1180px] px-5">
         <div className="mx-auto w-full max-w-[720px]">
           <h1 className="text-[26px] leading-8 font-bold text-ink sm:text-[32px] sm:leading-9">
@@ -148,7 +148,7 @@ const [loading, setLoading] = useState(false);
           </p>
 
           <form
-            className="mt-8 rounded-xl border border-line bg-white p-6 sm:p-10"
+            className="mt-8 rounded-xl border border-line bg-card p-6 sm:p-10"
             onSubmit={handleRegister}
           >
             {/* Avatar */}
@@ -181,7 +181,7 @@ const [loading, setLoading] = useState(false);
                   <button
                     type="button"
                     onClick={() => fileInput.current?.click()}
-                    className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
+                    className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-card px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
                   >
                     <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                     {uploading ? "Uploading..." : "Upload Photo"}

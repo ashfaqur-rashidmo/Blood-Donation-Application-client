@@ -44,7 +44,7 @@ const requests: BloodRequest[] = [
 
 function RequestCard({ request }: { request: BloodRequest }) {
   return (
-    <li className="flex flex-col rounded-[10px] border border-line bg-white p-5">
+    <li className="flex flex-col rounded-[10px] border border-line bg-card p-5">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-lg leading-6 font-semibold text-ink">
           {request.name}
@@ -86,7 +86,7 @@ export default function UrgentRequests() {
   return (
     <section
       aria-labelledby="urgent-blood-requests"
-      className="w-full bg-white py-16"
+      className="w-full bg-card py-16"
     >
       <div className="mx-auto w-full px-5">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
@@ -103,7 +103,7 @@ export default function UrgentRequests() {
           </div>
           <Link
             href="/donation-requests"
-            className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-paper"
+            className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-line bg-card px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-paper"
           >
             View All Requests
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

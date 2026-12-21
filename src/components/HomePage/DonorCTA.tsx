@@ -19,7 +19,7 @@ export default function DonorCTA() {
           </div>
           <Link
             href="/register"
-            className="inline-flex h-11 shrink-0 items-center rounded-md bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-paper"
+            className="inline-flex h-11 shrink-0 items-center rounded-md bg-card px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-paper"
           >
             Register as a Donor
           </Link>

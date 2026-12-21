@@ -123,7 +123,7 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-[820px] rounded-xl border border-line bg-white p-6 sm:p-8"
+      className="w-full max-w-[820px] rounded-xl border border-line bg-card p-6 sm:p-8"
     >
       {/* Header with the Edit / Save button */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -141,7 +141,7 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
             <button
               type="button"
               onClick={cancelEditing}
-              className="inline-flex h-9 items-center rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+              className="inline-flex h-9 items-center rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
             >
               Cancel
             </button>
@@ -158,7 +158,7 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
       <button
   type="button"
   onClick={startEditing}
-  className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
+  className="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink transition-colors hover:bg-paper"
 >
   Edit
 </button>
@@ -214,7 +214,7 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
               <button
                 type="button"
                 onClick={() => fileInput.current?.click()}
-                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
+                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-card px-2.5 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
               >
                 {uploading ? "Uploading..." : "Upload Photo"}
               </button>

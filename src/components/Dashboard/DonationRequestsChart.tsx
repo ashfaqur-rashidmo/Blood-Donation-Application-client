@@ -51,7 +51,7 @@ export default function DonationRequestsChart() {
   const ticks = [max, Math.round(max / 2), 0];
 
   return (
-    <div className="rounded-[10px] border border-line bg-white p-5">
+    <div className="rounded-[10px] border border-line bg-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-sm leading-5 font-semibold text-ink">
@@ -80,7 +80,7 @@ export default function DonationRequestsChart() {
               }}
               className={`h-7 rounded-md px-3 text-xs transition-colors ${
                 range === item.value
-                  ? "bg-white font-semibold text-ink shadow-sm"
+                  ? "bg-card font-semibold text-ink shadow-sm"
                   : "text-subtle hover:text-ink"
               }`}
             >

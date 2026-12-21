@@ -22,7 +22,7 @@ const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
   return (
     <SidebarProvider>
       <AppSidebar user={user} />
-      <main className="flex-1 p-4 lg:p-6">
+      <main className="min-w-0 flex-1 p-4 lg:p-6">
         <SidebarTrigger />
         <div className="mt-4">{children}</div>
       </main>

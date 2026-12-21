@@ -52,7 +52,7 @@ export default function HowItWorks() {
         {steps.map((step) => (
           <li
             key={step.step}
-            className="rounded-[10px] border border-line bg-white p-5"
+            className="rounded-[10px] border border-line bg-card p-5"
           >
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC]">

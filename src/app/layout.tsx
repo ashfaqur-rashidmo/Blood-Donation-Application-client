@@ -6,6 +6,7 @@ import "./globals.css";
 import Navbar from "@/components/HomePage/Navbar";
 import { auth } from "@/lib/auth";
 import Footer from "@/components/HomePage/Footer";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +37,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      
+      // next-themes writes the theme class here before hydration.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
@@ -44,12 +46,18 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-paper text-ink antialiased"
       >
-  
-        <Navbar user={user} />
-        {children}
-        <Footer />
-        <Toaster richColors position="top-right" />
-        </body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Navbar user={user} />
+          {children}
+          <Footer />
+          <Toaster richColors position="top-right" />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

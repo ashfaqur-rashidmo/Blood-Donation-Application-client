@@ -58,7 +58,7 @@ export default function Features() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-[10px] border border-line bg-white px-[22px] pt-6 pb-5"
+                className="rounded-[10px] border border-line bg-card px-[22px] pt-6 pb-5"
               >
                 <feature.icon
                   className="h-6 w-6 text-brand"

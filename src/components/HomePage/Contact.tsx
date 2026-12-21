@@ -27,7 +27,7 @@ export default function Contact() {
   return (
     <section
       aria-labelledby="contact-bloodlink"
-      className="w-full bg-white py-16"
+      className="w-full bg-card py-16"
     >
       <div className="mx-auto w-full px-5">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:gap-5">
@@ -80,7 +80,7 @@ export default function Contact() {
                   type="text"
                   name="name"
                   placeholder="Rafiqul Islam"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
                 />
               </label>
               <label className="block text-[13px] leading-4 font-medium text-ink">
@@ -91,7 +91,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   placeholder="rafiq@hospital.org"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
                 />
               </label>
             </div>
@@ -103,7 +103,7 @@ export default function Contact() {
               <textarea
                 name="message"
                 placeholder="How can our team assist you?"
-                className="mt-1 h-[88px] w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                className="mt-1 h-[88px] w-full rounded-md border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
               />
             </label>
 

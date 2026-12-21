@@ -126,7 +126,7 @@ export default function AllUsersTable() {
                 className={`h-7 rounded-full px-3 text-xs transition-colors ${
                   active
                     ? "bg-brand font-semibold text-white"
-                    : "border border-line bg-white text-ink hover:bg-paper"
+                    : "border border-line bg-card text-ink hover:bg-paper"
                 }`}
               >
                 {tab.label}
@@ -146,7 +146,7 @@ export default function AllUsersTable() {
       )}
 
       {/* Table */}
-      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-white">
+      <div className="mt-4 overflow-x-auto rounded-lg border border-line bg-card">
         <table className="w-full min-w-[720px] border-collapse text-left">
           <thead>
             <tr className="border-b border-line text-xs font-semibold text-ink">
@@ -235,7 +235,7 @@ export default function AllUsersTable() {
                             onClick={() => setOpenMenuId(null)}
                             aria-hidden="true"
                           />
-                          <div className="absolute top-full right-0 z-20 mt-1 w-44 rounded-md border border-line bg-white p-1 shadow-[0_8px_20px_rgba(36,37,43,0.12)]">
+                          <div className="absolute top-full right-0 z-20 mt-1 w-44 rounded-md border border-line bg-card p-1 shadow-[0_8px_20px_rgba(36,37,43,0.12)]">
                             {user.status === "active" ? (
                               <button
                                 type="button"
@@ -292,7 +292,7 @@ export default function AllUsersTable() {
             type="button"
             onClick={() => goToPage(page - 1)}
             disabled={page <= 1}
-            className="h-8 rounded-md border border-line bg-white px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-8 rounded-md border border-line bg-card px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
           >
             Previous
           </button>
@@ -307,7 +307,7 @@ export default function AllUsersTable() {
                 className={`h-8 w-8 rounded-md text-xs transition-colors ${
                   number === page
                     ? "bg-brand font-semibold text-white"
-                    : "border border-line bg-white text-ink hover:bg-paper"
+                    : "border border-line bg-card text-ink hover:bg-paper"
                 }`}
               >
                 {number}
@@ -317,7 +317,7 @@ export default function AllUsersTable() {
             type="button"
             onClick={() => goToPage(page + 1)}
             disabled={page >= totalPages}
-            className="h-8 rounded-md border border-line bg-white px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-8 rounded-md border border-line bg-card px-3 text-xs text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
           >
             Next
           </button>

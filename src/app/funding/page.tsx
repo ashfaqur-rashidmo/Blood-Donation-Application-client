@@ -47,7 +47,7 @@ const FundingPage = async () => {
           <GiveFundButton />
         </div>
 
-        <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+        <div className="mt-8 overflow-x-auto rounded-lg border border-line bg-card">
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line text-xs font-semibold text-ink">
