@@ -46,7 +46,12 @@ export type RequestDetailsData = {
   donor?: { name: string; email: string } | null;
 };
 
-export type Viewer = { id: string; name: string; email: string };
+export type Viewer = {
+  id: string;
+  name: string;
+  email: string;
+  role: "donor" | "admin" | "volunteer";
+};
 
 // Small icon used by every info row.
 function InfoRow({
@@ -140,6 +145,8 @@ export default function RequestDetails({
     }
   }
 
+  // Volunteers coordinate requests and can also confirm a donation,
+  // so every logged-in role may donate (except the requester).
   const canDonate =
     request?.status === "pending" && request.requester?.userId !== viewer.id;
 

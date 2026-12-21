@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import RequestDetails from "@/components/Dashboard/RequestDetails";
+import { normalizeRole } from "@/data/roles";
 
 const DonationRequestDetailsPage = async ({
   params,
@@ -22,6 +23,7 @@ const DonationRequestDetailsPage = async ({
           id: session.user.id,
           name: session.user.name,
           email: session.user.email,
+          role: normalizeRole(session.user.role),
         }}
       />
     </section>
