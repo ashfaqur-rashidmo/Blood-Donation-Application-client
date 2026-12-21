@@ -48,8 +48,7 @@ export default function LoginForm() {
       }
 
       toast.success("Welcome back!");
-      router.push("/dashboard");
-      router.refresh();
+      router.replace("/dashboard");
     } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {

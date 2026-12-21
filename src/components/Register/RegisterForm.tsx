@@ -125,8 +125,7 @@ const [loading, setLoading] = useState(false);
 
     toast.success("Account created successfully!");
 
-    router.push("/dashboard");
-    router.refresh();
+    router.replace("/dashboard");
   } catch (error) {
     console.error("Registration error:", error);
     toast.error("Something went wrong. Please try again.");

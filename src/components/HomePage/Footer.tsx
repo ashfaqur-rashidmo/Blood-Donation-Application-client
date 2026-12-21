@@ -15,9 +15,7 @@ const linkColumns = [
   {
     title: "Useful Resources",
     links: [
-      { label: "Donor Eligibility Guide", href: "/eligibility" },
       { label: "Donor Dashboard", href: "/dashboard" },
-      { label: "Hospital Partnerships", href: "/partnerships" },
     ],
   },
 ];
