@@ -139,7 +139,7 @@ export default function LoginForm() {
                 </span>
               </label>
 
-              <div className="mt-4 flex items-center justify-between">
+              <div className="mt-4 flex items-center">
                 <label className="flex items-center gap-2 text-xs text-ink">
                   <input
                     type="checkbox"
@@ -148,12 +148,6 @@ export default function LoginForm() {
                   />
                   Remember me
                 </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-xs font-semibold text-brand hover:text-brand-dark"
-                >
-                  Forgot password?
-                </Link>
               </div>
 
               <button

@@ -2,9 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/theme-toggle";
-import { usePathname } from "next/navigation";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 const navLinks = [
@@ -22,7 +31,15 @@ export type NavbarUser = {
 
 export default function Navbar({ user }: { user: NavbarUser | null }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  async function handleLogout() {
+    await authClient.signOut();
+    toast.success("Logged out successfully");
+    router.push("/login");
+    router.refresh();
+  }
 
   const firstLetter = user?.name.charAt(0).toUpperCase() ?? "";
 
@@ -72,26 +89,44 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
           <ThemeToggle />
 
           {user ? (
-            <Link
-              href="/dashboard"
-              className="hidden items-center gap-2 rounded-[10px] border border-line bg-card py-1 pr-3 pl-1 transition-colors hover:bg-paper sm:inline-flex"
-            >
-              {user.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={user.image}
-                  alt={user.name}
-                  className="h-7 w-7 rounded-full object-cover"
-                />
-              ) : (
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
-                  {firstLetter}
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    type="button"
+                    className="hidden items-center gap-2 rounded-[10px] border border-line bg-card py-1 pr-3 pl-1 transition-colors hover:bg-paper sm:inline-flex"
+                  />
+                }
+              >
+                {user.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={user.image}
+                    alt={user.name}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
+                    {firstLetter}
+                  </span>
+                )}
+                <span className="max-w-[140px] truncate text-sm font-semibold text-ink">
+                  {user.name}
                 </span>
-              )}
-              <span className="max-w-[140px] truncate text-sm font-semibold text-ink">
-                {user.name}
-              </span>
-            </Link>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent align="end" className="w-44">
+                <DropdownMenuItem onClick={() => router.push("/dashboard")}>
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  Dashboard
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <>
               <Link
