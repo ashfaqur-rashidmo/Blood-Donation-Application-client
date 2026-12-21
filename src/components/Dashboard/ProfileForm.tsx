@@ -7,6 +7,7 @@ import { districts } from "@/data/bd-locations";
 import { roleLabel, type Role } from "@/data/roles";
 import { toast } from "sonner";
 import { uploadAvatar } from "@/lib/upload-avatar";
+import { apiFetch } from "@/lib/api";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -80,15 +81,10 @@ export default function ProfileForm({ user }: { user: ProfileUser }) {
   setSaving(true);
 
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/profile`,
-      {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include", // send the session cookie to the API
-        body: JSON.stringify({ ...form, ...(avatarUrl ? { image: avatarUrl } : {}) }),
-      }
-    );
+    const res = await apiFetch("/profile", {
+      method: "PUT",
+      body: JSON.stringify({ ...form, ...(avatarUrl ? { image: avatarUrl } : {}) }),
+    });
 
     const body = await res.json().catch(() => ({}));
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/Extra-Data";
 import CreateDonationRequestForm, {
   type EditableRequest,
 } from "@/components/Dashboard/DonationRequestForm";
+import { apiFetch } from "@/lib/api";
 
 type LoadedRequest = EditableRequest & {
   requester?: { name: string; email: string };
@@ -25,8 +25,7 @@ export default function EditRequestLoader({
 
     async function load() {
       try {
-        const res = await fetch(`${API_URL}/donation-requests/${id}`, {
-          credentials: "include",
+        const res = await apiFetch(`/donation-requests/${id}`, {
           signal: controller.signal,
         });
         const body = await res.json();

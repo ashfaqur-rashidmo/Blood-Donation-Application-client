@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/Extra-Data";
+import { apiFetch } from "@/lib/api";
 
 type Range = "daily" | "weekly" | "monthly";
 type Point = { label: string; count: number };
@@ -27,7 +27,7 @@ export default function DonationRequestsChart() {
 
     async function load() {
       try {
-        const res = await fetch(`${API_URL}/stats/donation-requests?range=${range}`, {
+        const res = await apiFetch(`/stats/donation-requests?range=${range}`, {
           signal: controller.signal,
         });
         const body = await res.json();

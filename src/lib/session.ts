@@ -24,3 +24,9 @@ export async function requireAuth() {
 export async function getSession() {
   return auth.api.getSession({ headers: await headers() });
 }
+
+// JWT for server-side calls to the Express API (same token the client uses).
+export async function getServerToken() {
+  const { token } = await auth.api.getToken({ headers: await headers() });
+  return token;
+}

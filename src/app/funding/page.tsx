@@ -1,4 +1,4 @@
-import { requireAuth } from "@/lib/session";
+import { getServerToken, requireAuth } from "@/lib/session";
 import { API_URL } from "@/lib/Extra-Data";
 import { formatDate } from "@/lib/format";
 import GiveFundButton from "@/components/Funding/GiveFundButton";
@@ -19,7 +19,11 @@ function formatAmount(amount: number, currency = "bdt") {
 
 async function getFundings(): Promise<Funding[]> {
   try {
-    const res = await fetch(`${API_URL}/fundings`, { cache: "no-store" });
+    const token = await getServerToken();
+    const res = await fetch(`${API_URL}/fundings`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}` },
+    });
     if (!res.ok) return [];
     return await res.json();
   } catch {

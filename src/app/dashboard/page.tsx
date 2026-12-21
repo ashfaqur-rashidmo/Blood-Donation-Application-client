@@ -1,5 +1,5 @@
 import { Droplet, Users, Wallet, type LucideIcon } from "lucide-react";
-import { requireAuth } from "@/lib/session";
+import { getServerToken, requireAuth } from "@/lib/session";
 import { normalizeRole } from "@/data/roles";
 import DonationRequestsChart from "@/components/Dashboard/DonationRequestsChart";
 import DonationRequestsTable from "@/components/Dashboard/DonationRequestsTable";
@@ -14,7 +14,11 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 async function getStats(): Promise<Stats> {
   try {
-    const res = await fetch(`${API_URL}/stats`, { cache: "no-store" });
+    const token = await getServerToken();
+    const res = await fetch(`${API_URL}/stats`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}` },
+    });
     if (!res.ok) throw new Error("Failed to load stats");
     return (await res.json()) as Stats;
   } catch {

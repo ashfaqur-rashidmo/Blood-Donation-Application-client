@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { EllipsisVertical } from "lucide-react";
+import { apiFetch } from "@/lib/api";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const PAGE_SIZE = 8;
 
@@ -57,8 +57,7 @@ export default function AllUsersTable() {
         });
         if (status) params.set("status", status);
 
-        const res = await fetch(`${API_URL}/users?${params}`, {
-          credentials: "include",
+        const res = await apiFetch(`/users?${params}`, {
           signal: controller.signal,
         });
         const body = await res.json();
@@ -94,10 +93,8 @@ export default function AllUsersTable() {
     setBusyId(id);
     setOpenMenuId(null);
     try {
-      const res = await fetch(`${API_URL}/users/${id}/${path}`, {
+      const res = await apiFetch(`/users/${id}/${path}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify(body),
       });
       const data = await res.json();

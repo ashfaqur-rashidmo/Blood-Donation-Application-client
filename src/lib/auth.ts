@@ -1,11 +1,32 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins"
+
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db("blood-donation-app");
 
+// The Express API verifies these two values, so both apps must agree on them.
+export const JWT_ISSUER = process.env.BETTER_AUTH_URL || "http://localhost:3000";
+export const JWT_AUDIENCE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 export const auth = betterAuth({
+   plugins: [
+        jwt({
+          jwt: {
+            issuer: JWT_ISSUER,
+            audience: JWT_AUDIENCE,
+            expirationTime: "7d",
+            // sub (user id) is added automatically; keep the rest small and explicit.
+            definePayload: ({ user }) => ({
+              email: user.email,
+              name: user.name,
+              role: user.role || "donor",
+            }),
+          },
+        }),
+    ],
   emailAndPassword: {
     enabled: true,
   },

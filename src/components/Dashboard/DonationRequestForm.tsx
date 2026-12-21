@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { districts } from "@/data/bd-locations";
-import { API_URL, bloodGroups } from "@/lib/Extra-Data";
+import { bloodGroups } from "@/lib/Extra-Data";
 import { toast } from "sonner";
+import { apiFetch } from "@/lib/api";
 
 
 
@@ -75,14 +76,10 @@ export default function CreateDonationRequestForm({
     setError("");
 
     try {
-      const res = await fetch(
-        isEdit
-          ? `${API_URL}/donation-request/${request!._id}`
-          : `${API_URL}/donation-request`,
+      const res = await apiFetch(
+        isEdit ? `/donation-request/${request!._id}` : "/donation-request",
         {
           method: isEdit ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include", // sends the Better Auth session cookie
           body: JSON.stringify(body),
         }
       );

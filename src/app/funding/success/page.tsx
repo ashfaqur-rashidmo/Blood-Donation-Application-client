@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { requireAuth } from "@/lib/session";
+import { getServerToken, requireAuth } from "@/lib/session";
 import { stripe } from "@/lib/stripe";
 import { API_URL } from "@/lib/Extra-Data";
 import { CircleAlert, CircleCheck } from "lucide-react";
@@ -23,12 +22,15 @@ const FundingSuccessPage = async ({
       const checkout = await stripe.checkout.sessions.retrieve(session_id);
 
       if (checkout.payment_status === "paid") {
-        // Forward the browser cookie so the API knows who funded.
-        const cookie = (await headers()).get("cookie") ?? "";
+        // Send the JWT so the API knows who funded.
+        const token = await getServerToken();
 
         const res = await fetch(`${API_URL}/fundings`, {
           method: "POST",
-          headers: { "Content-Type": "application/json", cookie },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
           body: JSON.stringify({
             amount: (checkout.amount_total ?? 0) / 100,
             currency: checkout.currency,

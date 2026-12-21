@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { API_URL } from "@/lib/Extra-Data";
 import { formatDate, formatTime } from "@/lib/format";
 import {
   ArrowLeft,
@@ -15,6 +14,7 @@ import {
   User,
   type LucideIcon,
 } from "lucide-react";
+import { apiFetch } from "@/lib/api";
 
 const statusStyles: Record<string, string> = {
   pending: "bg-[#FDF3E1] text-[#A66A0B]",
@@ -92,8 +92,7 @@ export default function RequestDetails({
 
     async function load() {
       try {
-        const res = await fetch(`${API_URL}/donation-requests/${id}`, {
-          credentials: "include",
+        const res = await apiFetch(`/donation-requests/${id}`, {
           signal: controller.signal,
         });
         const body = await res.json();
@@ -114,9 +113,8 @@ export default function RequestDetails({
     setActionError("");
 
     try {
-      const res = await fetch(`${API_URL}/donation-request/${id}/assign`, {
+      const res = await apiFetch(`/donation-request/${id}/assign`, {
         method: "PATCH",
-        credentials: "include",
       });
       const body = await res.json().catch(() => ({}));
 

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { apiFetch } from "@/lib/api";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const PAGE_SIZE = 5;
 
@@ -103,8 +103,7 @@ export default function MyDonationRequestsTable({
 
         // Admins see every request, donors only their own.
         const endpoint = all ? "/donation-requests" : "/donation-requests/mine";
-        const res = await fetch(`${API_URL}${endpoint}?${params}`, {
-          credentials: "include",
+        const res = await apiFetch(`${endpoint}?${params}`, {
           signal: controller.signal,
         });
         const body = await res.json();
@@ -141,10 +140,8 @@ export default function MyDonationRequestsTable({
   async function updateStatus(id: string, nextStatus: "done" | "canceled") {
     setBusyId(id);
     try {
-      const res = await fetch(`${API_URL}/donation-request/${id}/status`, {
+      const res = await apiFetch(`/donation-request/${id}/status`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
         body: JSON.stringify({ status: nextStatus }),
       });
       const body = await res.json();
@@ -168,9 +165,8 @@ export default function MyDonationRequestsTable({
     if (!deleteTarget) return;
     setBusyId(deleteTarget._id);
     try {
-      const res = await fetch(`${API_URL}/donation-request/${deleteTarget._id}`, {
+      const res = await apiFetch(`/donation-request/${deleteTarget._id}`, {
         method: "DELETE",
-        credentials: "include",
       });
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || "Failed to delete request");
