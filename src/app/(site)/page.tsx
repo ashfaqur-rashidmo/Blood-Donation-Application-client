@@ -5,6 +5,7 @@ import UrgentRequests from "@/components/HomePage/UrgentRequests";
 import Features from "@/components/HomePage/Features";
 import DonorCTA from "@/components/HomePage/DonorCTA";
 import Contact from "@/components/HomePage/Contact";
+import AiAgent from "@/components/HomePage/AiAgent";
 import Reveal from "@/components/common/Reveal";
 
 const Page = () => {
@@ -31,6 +32,7 @@ const Page = () => {
       <Reveal>
         <Contact />
       </Reveal>
+      <AiAgent />
     </main>
   );
 };
