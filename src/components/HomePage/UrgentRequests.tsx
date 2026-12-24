@@ -44,7 +44,7 @@ const requests: BloodRequest[] = [
 
 function RequestCard({ request }: { request: BloodRequest }) {
   return (
-    <li className="flex flex-col rounded-[10px] border border-line bg-card p-5">
+    <li className="flex flex-col rounded-[10px] border border-line bg-paper p-5">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-lg leading-6 font-semibold text-ink">
           {request.name}
@@ -73,7 +73,7 @@ function RequestCard({ request }: { request: BloodRequest }) {
         </span>
         <Link
           href="/donation-requests"
-          className="inline-flex h-7 items-center rounded-lg bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark"
+          className="inline-flex h-7 items-center rounded-lg bg-brand px-4 text-[13px] font-semibold text-white transition-colors outline-none hover:bg-brand-dark focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-brand-dark"
         >
           View Details
         </Link>
@@ -93,7 +93,7 @@ export default function UrgentRequests() {
           <div>
             <h2
               id="urgent-blood-requests"
-              className="text-[34px] leading-10 font-semibold text-ink"
+              className="text-[26px] leading-[34px] font-bold text-ink sm:text-[32px] sm:leading-[42px]"
             >
               Urgent Blood Requests
             </h2>
@@ -103,7 +103,7 @@ export default function UrgentRequests() {
           </div>
           <Link
             href="/donation-requests"
-            className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-line bg-card px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-paper"
+            className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-lg border border-line bg-card px-4 text-[13px] font-semibold text-ink transition-colors outline-none hover:bg-paper focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-line"
           >
             View All Requests
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

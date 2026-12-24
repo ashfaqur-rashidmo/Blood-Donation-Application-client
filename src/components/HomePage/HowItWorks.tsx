@@ -39,7 +39,7 @@ export default function HowItWorks() {
     >
       <h2
         id="how-bloodlink-works"
-        className="text-3xl leading-9 font-bold text-ink"
+        className="text-[26px] leading-[34px] font-bold text-ink sm:text-[32px] sm:leading-[42px]"
       >
         How BloodLink Works
       </h2>

@@ -35,7 +35,7 @@ export default function Contact() {
           <div>
             <h2
               id="contact-bloodlink"
-              className="text-2xl leading-8 font-bold text-ink"
+              className="text-[26px] leading-[34px] font-bold text-ink sm:text-[32px] sm:leading-[42px]"
             >
               Contact BloodLink
             </h2>
@@ -80,7 +80,7 @@ export default function Contact() {
                   type="text"
                   name="name"
                   placeholder="Rafiqul Islam"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20"
                 />
               </label>
               <label className="block text-[13px] leading-4 font-medium text-ink">
@@ -91,7 +91,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   placeholder="rafiq@hospital.org"
-                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-md border border-line bg-card px-3 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20"
                 />
               </label>
             </div>
@@ -103,14 +103,14 @@ export default function Contact() {
               <textarea
                 name="message"
                 placeholder="How can our team assist you?"
-                className="mt-1 h-[88px] w-full rounded-md border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none"
+                className="mt-1 h-[88px] w-full rounded-md border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20"
               />
             </label>
 
             <div className="mt-4 flex justify-end">
               <button
                 type="button"
-                className="inline-flex h-10 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+                className="inline-flex h-10 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white transition-colors outline-none hover:bg-brand-dark focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-brand-dark"
               >
                 Send Message
               </button>

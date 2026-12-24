@@ -10,9 +10,9 @@ import Reveal from "@/components/common/Reveal";
 const Page = () => {
   return (
     <main className="flex-1">
-      <Reveal>
-        <Hero />
-      </Reveal>
+      {/* Hero is above the fold: render it immediately instead of waiting
+          for the scroll reveal to hydrate (avoids a blank first paint). */}
+      <Hero />
       <Reveal>
         <Statistics />
       </Reveal>

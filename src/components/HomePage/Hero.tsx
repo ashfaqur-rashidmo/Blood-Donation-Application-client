@@ -39,13 +39,13 @@ export default function Hero() {
           <div className="mt-[22px] flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/register"
-              className="inline-flex h-[45px] items-center justify-center rounded-[10px] bg-brand px-[21px] text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              className="inline-flex h-[45px] items-center justify-center rounded-[10px] bg-brand px-[21px] text-sm font-semibold text-white transition-colors outline-none hover:bg-brand-dark focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-brand-dark"
             >
               Become a Donor
             </Link>
             <Link
               href="/donors"
-              className="inline-flex h-[45px] items-center justify-center rounded-[10px] border border-line bg-card px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper"
+              className="inline-flex h-[45px] items-center justify-center rounded-[10px] border border-line bg-card px-5 text-sm font-semibold text-ink transition-colors outline-none hover:bg-paper focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-line"
             >
               Find Blood Donors
             </Link>
@@ -67,14 +67,13 @@ export default function Hero() {
 
         {/* Visual */}
         <div className="relative mx-auto w-full max-w-[553px] lg:max-w-none">
-          {/* The overlay cards are already part of this image. */}
-          <div className="relative aspect-[885/617] w-full overflow-hidden rounded-2xl bg-[#e9e5e0]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#e9e5e0]">
             <Image
-              src="/hero-donation-real.jpg"
+              src="/Hero.jpeg"
               alt="A donor giving blood while a nurse assists at a blood donation clinic"
               fill
               loading="eager"
-              sizes="(min-width: 1024px) 556px, (min-width: 640px) 553px, 100vw"
+              sizes="(min-width: 1024px) 48vw, (min-width: 640px) 553px, 100vw"
               className="object-cover"
             />
           </div>

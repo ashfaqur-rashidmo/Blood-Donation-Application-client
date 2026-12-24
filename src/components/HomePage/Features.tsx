@@ -37,7 +37,7 @@ export default function Features() {
   return (
     <section aria-labelledby="why-bloodlink" className="w-full py-16">
       <div className="mx-auto w-full px-5">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:gap-[30px]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:items-center lg:gap-[30px]">
           {/* Copy */}
           <div className="lg:pl-1.5">
             <h2

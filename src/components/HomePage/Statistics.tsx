@@ -47,7 +47,7 @@ export default function Statistics() {
           {stats.map((stat) => (
             <li
               key={stat.label}
-              className="flex h-[125px] flex-col rounded-[10px] border border-line bg-card p-5"
+              className="flex min-h-[125px] flex-col rounded-[10px] border border-line bg-paper p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="text-xs leading-5 text-subtle">{stat.label}</p>
