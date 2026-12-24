@@ -1,3 +1,4 @@
+import { Home } from "lucide-react";
 import type { Metadata } from "next";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -30,6 +31,13 @@ const DashboardLayout = async ({ children }: LayoutProps<"/dashboard">) => {
           <SidebarTrigger />
 
           <div className="flex items-center gap-3">
+            <a href="/"
+               className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-ink hover:text-brand transition-colors focus:ring-2 focus:ring-brand/20 focus:rounded-md"
+               aria-label="Go to home page">
+              <Home className="h-4 w-4" />
+              Home
+            </a>
+
             <ThemeToggle />
 
             <div className="flex items-center gap-2">
