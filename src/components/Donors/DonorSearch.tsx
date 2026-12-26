@@ -65,7 +65,7 @@ export default function DonorSearch() {
               doc.head.appendChild(style);
             },
             // Prevents timeout on slow rendering
-            logging: (msg) => console.log("html2canvas:", msg),
+            logging: (msg: string) => console.log("html2canvas:", msg),
             timeout: 15000, // 15 second timeout
           },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
