@@ -1,8 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Shield } from "lucide-react";
+import { motion } from "framer-motion";
 
-const features = [
+type Feature = {
+  label: string;
+  icon: React.ComponentType<{ className?: string; color?: string }>;
+  color: string;
+};
+
+const features: Feature[] = [
   {
     label: "Hospital-verified requests",
     icon: ShieldCheck,
@@ -15,12 +24,21 @@ const features = [
   },
 ];
 
+const fadeUpVariants = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, ease: "easeOut" },
+};
+
 export default function Hero() {
   return (
     <section className="mx-auto w-full px-5 pt-8 pb-16 sm:pt-10 lg:pt-12 lg:pb-20">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_48.8%] lg:gap-5">
-        {/* Copy */}
-        <div>
+        {/* Copy - with fade-up animation */}
+        <motion.div
+          variants={fadeUpVariants}
+          className="flex flex-col gap-4"
+        >
           <p className="text-[11px] leading-4 font-bold tracking-[0.06em] text-brand uppercase">
             Community Blood Donation Network
           </p>
@@ -54,16 +72,17 @@ export default function Hero() {
           <ul className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] leading-5 text-subtle">
             {features.map((feature) => (
               <li key={feature.label} className="flex items-center gap-2.5">
-                <feature.icon
-                  className="h-4 w-4 shrink-0"
-                  style={{ color: feature.color }}
-                  aria-hidden="true"
-                />
+                <span className="h-4 w-4 shrink-0" style={{ color: feature.color }}>
+                  <feature.icon
+                    className="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                </span>
                 <span>{feature.label}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
         {/* Visual */}
         <div className="relative mx-auto w-full max-w-[553px] lg:max-w-none">

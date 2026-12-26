@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
+import { motion } from "framer-motion";
 
 type Range = "daily" | "weekly" | "monthly";
 type Point = { label: string; count: number };
@@ -113,7 +114,11 @@ export default function DonationRequestsChart() {
             </div>
 
             {/* Bars */}
-            <div className="relative flex h-full items-end gap-2 pl-7">
+            <motion.div
+              className="relative flex h-full items-end gap-2 pl-7"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+            >
               {data.map((point) => (
                 <div
                   key={point.label}
@@ -137,7 +142,7 @@ export default function DonationRequestsChart() {
                   />
                 </div>
               ))}
-            </div>
+            </motion.div>
           </div>
 
           {/* X labels */}

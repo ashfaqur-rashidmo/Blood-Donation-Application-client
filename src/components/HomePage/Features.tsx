@@ -1,4 +1,7 @@
+"use client";
+
 import { ClipboardCheck, Crosshair, Handshake, UserSearch, type LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 
 type Feature = {
   title: string;
@@ -33,49 +36,62 @@ const features: Feature[] = [
   },
 ];
 
+const cardVariants = {
+  initial: { opacity: 0, y: 20, x: -20 },
+  animate: { opacity: 1, y: 0, x: 0 },
+  transition: { duration: 0.5, ease: "easeOut" },
+};
+
 export default function Features() {
   return (
     <section aria-labelledby="why-bloodlink" className="w-full py-16">
-      <div className="mx-auto w-full px-5">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:items-center lg:gap-[30px]">
-          {/* Copy */}
-          <div className="lg:pl-1.5">
-            <h2
-              id="why-bloodlink"
-              className="text-[26px] leading-[34px] font-bold text-ink sm:text-[32px] sm:leading-[42px]"
-            >
-              Built for speed, trust, and human dignity.
-            </h2>
-            <p className="mt-3 text-[16px] leading-6 text-subtle">
-              When a family faces an emergency, searching through social media
-              posts wastes critical minutes. BloodLink brings structure and
-              verification to every request.
-            </p>
-          </div>
-
-          {/* Cards */}
-          <div className="grid grid-cols-1 gap-x-5 gap-y-[22px] sm:grid-cols-2">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="rounded-[10px] border border-line bg-card px-[22px] pt-6 pb-5"
+      <motion.div
+        variants={cardVariants}
+        className="mx-auto w-full px-5"
+      >
+        <div className="mx-auto w-full px-5">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:items-center lg:gap-[30px]">
+            {/* Copy */}
+            <div className="lg:pl-1.5">
+              <h2
+                id="why-bloodlink"
+                className="text-[26px] leading-[34px] font-bold text-ink sm:text-[32px] sm:leading-[42px]"
               >
-                <feature.icon
-                  className="h-6 w-6 text-brand"
-                  aria-hidden="true"
-                />
+                Built for speed, trust, and human dignity.
+              </h2>
+              <p className="mt-3 text-[16px] leading-6 text-subtle">
+                When a family faces an emergency, searching through social media
+                posts wastes critical minutes. BloodLink brings structure and
+                verification to every request.
+              </p>
+            </div>
 
-                <h3 className="mt-1.5 text-[15px] leading-6 font-semibold text-ink">
-                  {feature.title}
-                </h3>
-                <p className="mt-1.5 text-[14px] leading-5 text-subtle">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
+            {/* Cards with staggered entrance */}
+            <div className="grid grid-cols-1 gap-x-5 gap-y-[22px] sm:grid-cols-2">
+              {features.map((feature) => (
+                <motion.div
+                  key={feature.title}
+                  className="rounded-[10px] border border-line bg-card px-[22px] pt-6 pb-5"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <feature.icon
+                    className="h-6 w-6 text-brand"
+                    aria-hidden="true"
+                  />
+
+                  <h3 className="mt-1.5 text-[15px] leading-6 font-semibold text-ink">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-1.5 text-[14px] leading-5 text-subtle">
+                    {feature.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

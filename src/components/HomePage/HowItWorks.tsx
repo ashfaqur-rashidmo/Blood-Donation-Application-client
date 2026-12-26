@@ -1,4 +1,7 @@
+"use client";
+
 import { Hospital, Search, UserPlus, type LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 
 type Step = {
   step: string;
@@ -48,11 +51,15 @@ export default function HowItWorks() {
         coordination.
       </p>
 
-      <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <motion.ol
+        className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+      >
         {steps.map((step) => (
-          <li
+          <motion.li
             key={step.step}
             className="rounded-[10px] border border-line bg-card p-5"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
           >
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC]">
@@ -70,9 +77,9 @@ export default function HowItWorks() {
             <p className="mt-1 text-[13px] leading-5 text-subtle">
               {step.description}
             </p>
-          </li>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
     </section>
   );
 }

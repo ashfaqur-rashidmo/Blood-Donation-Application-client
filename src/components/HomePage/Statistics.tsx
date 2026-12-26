@@ -1,4 +1,7 @@
+"use client";
+
 import { Clock, HandHeart, Heart, Users, type LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 
 type Stat = {
   label: string;
@@ -42,33 +45,35 @@ const stats: Stat[] = [
 export default function Statistics() {
   return (
     <section aria-label="BloodLink impact statistics" className="w-full bg-card py-10">
-      <div className="mx-auto w-full px-5">
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {stats.map((stat) => (
-            <li
-              key={stat.label}
-              className="flex min-h-[125px] flex-col rounded-[10px] border border-line bg-paper p-5"
-            >
-              <div className="flex items-center justify-between">
-                <p className="text-xs leading-5 text-subtle">{stat.label}</p>
-                <stat.icon
-                  className="h-4 w-4 shrink-0"
-                  style={{ color: stat.color }}
-                  aria-hidden="true"
-                />
-              </div>
+      <motion.div className="mx-auto w-full px-5">
+        <div className="w-full px-5">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            {stats.map((stat) => (
+              <li
+                key={stat.label}
+                className="flex min-h-[125px] flex-col rounded-[10px] border border-line bg-paper p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-xs leading-5 text-subtle">{stat.label}</p>
+                  <stat.icon
+                    className="h-4 w-4 shrink-0"
+                    style={{ color: stat.color }}
+                    aria-hidden="true"
+                  />
+                </div>
 
-              <p className="text-[32px] leading-10 font-bold text-ink">
-                {stat.value}
-              </p>
+                <p className="text-[32px] leading-10 font-bold text-ink">
+                  {stat.value}
+                </p>
 
-              <p className="mt-1 text-xs leading-4 tracking-[0.01em] text-subtle">
-                {stat.note}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+                <p className="mt-1 text-xs leading-4 tracking-[0.01em] text-subtle">
+                  {stat.note}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
     </section>
   );
 }
