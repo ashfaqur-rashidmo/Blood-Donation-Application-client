@@ -60,9 +60,13 @@ export default function DonorSearch() {
             onclone: (doc: Document) => {
               const style = doc.createElement("style");
               style.textContent =
-                ":root{--border:#e5e5e5;--ring:#b3b3b3;--input:#e5e5e5;--background:#ffffff;--foreground:#24252b;--muted:#f5f5f5;--muted-foreground:#6e717c;} *{outline-color:#b3b3b3 !important;}";
+                // Override all oklch/lab color functions with hex values that html2canvas can parse
+                ":root{--border:#e5e5e5;--ring:#b3b3b3;--input:#e5e5e5;--background:#ffffff;--foreground:#24252b;--muted:#f5f5f5;--muted-foreground:#6e717c;--color-brand:#c6283d;--color-brand-dark:#a81f33;--color-sidebar:#faf9f6;--color-text:#24252b;} *{outline-color:#b3b3b3 !important; color:#24252b !important; background:#ffffff !important;} body, .bg-background, .bg-paper, .bg-card, .bg-white{background:#ffffff !important;} .text-ink, .text-subtle, .text-brand, .text-foreground{color:#24252b !important;} .border-line{border:#e5e5e5 !important;}";
               doc.head.appendChild(style);
             },
+            // Prevents timeout on slow rendering
+            logging: (msg) => console.log("html2canvas:", msg),
+            timeout: 15000, // 15 second timeout
           },
           jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
           // Valid html2pdf option that is missing from @types/html2pdf.js.
@@ -70,7 +74,8 @@ export default function DonorSearch() {
         })
         .from(element)
         .save();
-    } catch {
+    } catch (err) {
+      console.error("PDF generation error:", err);
       toast.error("Could not generate the PDF. Please try again.");
     } finally {
       setDownloading(false);
