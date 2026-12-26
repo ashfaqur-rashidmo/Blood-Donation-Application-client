@@ -45,7 +45,11 @@ const stats: Stat[] = [
 export default function Statistics() {
   return (
     <section aria-label="BloodLink impact statistics" className="w-full bg-card py-10">
-      <motion.div className="mx-auto w-full px-5">
+      <motion.div
+        className="mx-auto w-full px-5"
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
         <div className="w-full px-5">
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {stats.map((stat) => (

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Clock, MapPin, Search } from "lucide-react";
 import { districts } from "@/data/bd-locations";
 import { API_URL, bloodGroups } from "@/lib/Extra-Data";
@@ -34,6 +35,9 @@ const chevron = (
 );
 
 export default function PendingRequestsList() {
+  const reduceMotion = useReducedMotion();
+  const lastResultIds = useRef<string | null>(null);
+  const [animateResults, setAnimateResults] = useState(false);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [bloodGroup, setBloodGroup] = useState("");
@@ -71,6 +75,9 @@ export default function PendingRequestsList() {
         const body = await res.json();
         if (!res.ok) throw new Error(body.message || "Failed to load requests");
 
+        const resultIds = JSON.stringify((body.data as PendingRequest[]).map((request) => request._id));
+        setAnimateResults(resultIds !== lastResultIds.current);
+        lastResultIds.current = resultIds;
         setRequests(body.data);
         setTotal(body.total);
         setTotalPages(body.totalPages);
@@ -172,7 +179,7 @@ export default function PendingRequestsList() {
           {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
-              className="h-[178px] animate-pulse rounded-lg border border-line bg-card"
+              className="h-[178px] animate-pulse rounded-lg border border-line bg-card motion-reduce:animate-none"
             />
           ))}
         </div>
@@ -181,11 +188,25 @@ export default function PendingRequestsList() {
           No pending donation requests found.
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <motion.ul
+          className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          initial={animateResults && !reduceMotion ? "enter" : false}
+          animate={reduceMotion ? undefined : "visible"}
+          variants={{
+            enter: {},
+            visible: {
+              transition: { staggerChildren: Math.min(0.03, 0.12 / Math.max(1, requests.length - 1)) },
+            },
+          }}
+        >
           {requests.map((request) => (
-            <li
+            <motion.li
               key={request._id}
               className="flex flex-col rounded-lg border border-line bg-card p-5"
+              variants={{
+                enter: { opacity: 0.85, y: 6 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
+              }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -223,9 +244,9 @@ export default function PendingRequestsList() {
                   View Details
                 </Link>
               </div>
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       )}
 
       {/* Count + pagination */}

@@ -40,8 +40,17 @@ async function AdminHome() {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-        {cards.map(({ title, value, icon: Icon }) => (
-          <div key={title} className="rounded-[10px] border border-line bg-card p-5">
+        {cards.map(({ title, value, icon: Icon }, index) => (
+          <div
+            key={title}
+            className={`rounded-[10px] border border-line bg-card p-5 motion-safe:animate-in motion-safe:fade-in-85 motion-safe:slide-in-from-bottom-1 motion-safe:[animation-duration:300ms] motion-safe:[animation-fill-mode:backwards] ${
+              index === 1
+                ? "motion-safe:[animation-delay:30ms]"
+                : index === 2
+                  ? "motion-safe:[animation-delay:60ms]"
+                  : ""
+            }`}
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC] text-brand">
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>

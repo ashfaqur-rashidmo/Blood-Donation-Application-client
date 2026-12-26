@@ -14,7 +14,8 @@ import {
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -33,7 +34,49 @@ export type NavbarUser = {
 export default function Navbar({ user }: { user: NavbarUser | null }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  if (openPath !== null && openPath !== pathname) {
+    setOpenPath(null);
+  }
+  const menuOpen = openPath !== null && openPath === pathname;
+  const reduceMotion = useReducedMotion();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const handleDesktop = () => {
+      if (desktop.matches) setOpenPath(null);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenPath(null);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !menuRef.current?.contains(target) &&
+        !menuButtonRef.current?.contains(target)
+      ) {
+        setOpenPath(null);
+      }
+    };
+
+    handleDesktop();
+    desktop.addEventListener("change", handleDesktop);
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      desktop.removeEventListener("change", handleDesktop);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [menuOpen]);
 
   async function handleLogout() {
     await authClient.signOut();
@@ -47,7 +90,34 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => setOpenPath(null);
+
+  const menuVariants = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : -8,
+      pointerEvents: "none" as const,
+      transition: { duration: reduceMotion ? 0 : 0.15 },
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      pointerEvents: "auto" as const,
+      transition: {
+        duration: reduceMotion ? 0 : 0.2,
+        delayChildren: reduceMotion ? 0 : 0.04,
+        staggerChildren: reduceMotion ? 0 : 0.035,
+      },
+    },
+  };
+  const linkVariants = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : -4 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.16 },
+    },
+  };
 
   return (
     <div className="w-full">
@@ -147,10 +217,12 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
           )}
 
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setOpenPath((current) => current === null ? pathname : null)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="bloodlink-mobile-menu"
             className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-card text-subtle transition-colors hover:bg-paper hover:text-ink lg:hidden"
           >
             {menuOpen ? (
@@ -162,15 +234,24 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
         </div>
 
         {/* Mobile menu */}
+        <AnimatePresence>
         {menuOpen && (
-          <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-[10px] border border-line bg-card p-2 shadow-lg lg:hidden">
+          <motion.div
+            id="bloodlink-mobile-menu"
+            ref={menuRef}
+            variants={menuVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            className="absolute inset-x-0 top-full z-50 mt-2 rounded-[10px] border border-line bg-card p-2 shadow-lg lg:hidden"
+          >
             <div className="flex flex-col">
               {(user ? navLinks : navLinks.filter((link) => !link.requiresAuth)).map((link) => (
+                <motion.div key={link.href} variants={linkVariants}>
                 <Link
-                  key={link.href}
                   href={link.href}
                   onClick={closeMenu}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive(link.href)
                       ? "bg-brand/5 text-brand"
                       : "text-subtle hover:bg-paper hover:text-ink"
@@ -178,6 +259,7 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
                 >
                   {link.label}
                 </Link>
+                </motion.div>
               ))}
             </div>
 
@@ -225,8 +307,9 @@ export default function Navbar({ user }: { user: NavbarUser | null }) {
                 </Link>
               )}
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </nav>
     </div>
   );

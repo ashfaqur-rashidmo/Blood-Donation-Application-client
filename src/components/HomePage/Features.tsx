@@ -1,7 +1,7 @@
 "use client";
 
 import { ClipboardCheck, Crosshair, Handshake, UserSearch, type LucideIcon } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Feature = {
   title: string;
@@ -37,18 +37,24 @@ const features: Feature[] = [
 ];
 
 const cardVariants = {
-  initial: { opacity: 0, y: 20, x: -20 },
-  animate: { opacity: 1, y: 0, x: 0 },
-  transition: { duration: 0.5, ease: "easeOut" },
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: "easeOut" as const },
+  },
+};
+
+const gridVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.055 } },
 };
 
 export default function Features() {
+  const reduceMotion = useReducedMotion();
   return (
     <section aria-labelledby="why-bloodlink" className="w-full py-16">
-      <motion.div
-        variants={cardVariants}
-        className="mx-auto w-full px-5"
-      >
+      <div className="mx-auto w-full px-5">
         <div className="mx-auto w-full px-5">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_57%] lg:items-center lg:gap-[30px]">
             {/* Copy */}
@@ -67,13 +73,20 @@ export default function Features() {
             </div>
 
             {/* Cards with staggered entrance */}
-            <div className="grid grid-cols-1 gap-x-5 gap-y-[22px] sm:grid-cols-2">
+            <motion.div
+              className="grid grid-cols-1 gap-x-5 gap-y-[22px] sm:grid-cols-2"
+              variants={gridVariants}
+              initial={reduceMotion ? false : "hidden"}
+              whileInView={reduceMotion ? undefined : "visible"}
+              viewport={{ once: true, amount: 0.15 }}
+            >
               {features.map((feature) => (
                 <motion.div
                   key={feature.title}
+                  variants={cardVariants}
                   className="rounded-[10px] border border-line bg-card px-[22px] pt-6 pb-5"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={reduceMotion ? undefined : { scale: 1.02 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                 >
                   <feature.icon
                     className="h-6 w-6 text-brand"
@@ -88,10 +101,10 @@ export default function Features() {
                   </p>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

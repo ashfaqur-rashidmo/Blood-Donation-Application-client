@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Shield } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Feature = {
   label: string;
@@ -25,36 +25,47 @@ const features: Feature[] = [
 ];
 
 const fadeUpVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, ease: "easeOut" },
+  hidden: { opacity: 0.85, y: 6 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: "easeOut" as const },
+  },
+};
+
+const contentVariants = {
+  hidden: {},
+  visible: { transition: { delayChildren: 0.02, staggerChildren: 0.045 } },
 };
 
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="mx-auto w-full px-5 pt-8 pb-16 sm:pt-10 lg:pt-12 lg:pb-20">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_48.8%] lg:gap-5">
         {/* Copy - with fade-up animation */}
         <motion.div
-          variants={fadeUpVariants}
+          variants={contentVariants}
+          initial={reduceMotion ? false : "hidden"}
+          animate="visible"
           className="flex flex-col gap-4"
         >
-          <p className="text-[11px] leading-4 font-bold tracking-[0.06em] text-brand uppercase">
+          <motion.p variants={fadeUpVariants} className="text-[11px] leading-4 font-bold tracking-[0.06em] text-brand uppercase">
             Community Blood Donation Network
-          </p>
+          </motion.p>
 
-          <h1 className="mt-[14px] text-[31px] leading-[38px] font-bold text-ink min-[380px]:text-[36px] min-[380px]:leading-[42px] sm:text-[44px] sm:leading-[52px]">
+          <motion.h1 variants={fadeUpVariants} className="mt-[14px] text-[31px] leading-[38px] font-bold text-ink min-[380px]:text-[36px] min-[380px]:leading-[42px] sm:text-[44px] sm:leading-[52px]">
             Your One Donation
             <br />
             Can Save a Life.
-          </h1>
+          </motion.h1>
 
-          <p className="mt-[14px] text-base leading-6 text-subtle">
+          <motion.p variants={fadeUpVariants} className="mt-[14px] text-base leading-6 text-subtle">
             BloodLink connects verified voluntary blood donors with patients and
             hospitals facing urgent shortages across every district and upazila.
-          </p>
+          </motion.p>
 
-          <div className="mt-[22px] flex flex-col gap-3 sm:flex-row sm:gap-4">
+          <motion.div variants={fadeUpVariants} className="mt-[22px] flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/register"
               className="inline-flex h-[45px] items-center justify-center rounded-[10px] bg-brand px-[21px] text-sm font-semibold text-white transition-colors outline-none hover:bg-brand-dark focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px active:bg-brand-dark"
@@ -67,9 +78,9 @@ export default function Hero() {
             >
               Find Blood Donors
             </Link>
-          </div>
+          </motion.div>
 
-          <ul className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] leading-5 text-subtle">
+          <motion.ul variants={fadeUpVariants} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] leading-5 text-subtle">
             {features.map((feature) => (
               <li key={feature.label} className="flex items-center gap-2.5">
                 <span className="h-4 w-4 shrink-0" style={{ color: feature.color }}>
@@ -81,7 +92,7 @@ export default function Hero() {
                 <span>{feature.label}</span>
               </li>
             ))}
-          </ul>
+          </motion.ul>
         </motion.div>
 
         {/* Visual */}

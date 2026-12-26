@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { ChevronDown, Download, Search } from "lucide-react";
 import { districts } from "@/data/bd-locations";
@@ -35,6 +36,9 @@ export default function DonorSearch() {
   const [downloading, setDownloading] = useState(false);
   const [generatedDate, setGeneratedDate] = useState("");
   const resultsRef = useRef<HTMLDivElement>(null);
+  const lastResults = useRef<string | null>(null);
+  const [resultRevision, setResultRevision] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   // Export the results block as a PDF (html2pdf.js = html -> canvas -> pdf).
   async function downloadPdf() {
@@ -103,9 +107,15 @@ export default function DonorSearch() {
       const res = await fetch(`${API_URL}/donors?${params}`);
       const body = await res.json();
       if (!res.ok) throw new Error(body.message || "Search failed");
+      const resultSignature = JSON.stringify(body);
+      if (resultSignature !== lastResults.current) {
+        lastResults.current = resultSignature;
+        setResultRevision((revision) => revision + 1);
+      }
       setGeneratedDate(new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
       setDonors(body);
     } catch (err) {
+      lastResults.current = null;
       setError(err instanceof Error ? err.message : "Something went wrong");
       setDonors([]);
     } finally {
@@ -204,7 +214,14 @@ export default function DonorSearch() {
         <p className="mt-8 text-sm text-subtle">No donors found for this search.</p>
       ) : (
         <div className="mt-8">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          {/* Animate the result summary independently of the PDF capture block. */}
+          <motion.div
+            key={resultRevision}
+            initial={reduceMotion ? false : { opacity: 0.85, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+            className="mb-3 flex flex-wrap items-center justify-between gap-3"
+          >
             <p className="text-xs text-subtle">
               {donors.length} donor{donors.length === 1 ? "" : "s"} found
             </p>
@@ -217,7 +234,7 @@ export default function DonorSearch() {
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               {downloading ? "Generating PDF..." : "Download PDF"}
             </button>
-          </div>
+          </motion.div>
 
           {/* This block is what gets exported to the PDF */}
           <div ref={resultsRef} className="rounded-xl bg-white p-4 text-[#24252b]">

@@ -97,7 +97,7 @@ export default function LoginForm() {
             </p>
 
             <form
-              className="mt-6"
+              className="mt-6 motion-safe:animate-in motion-safe:fade-in-85 motion-safe:slide-in-from-bottom-1 motion-safe:[animation-duration:275ms]"
               onSubmit={handleSubmit}
             >
               <label className="block text-xs leading-4 font-semibold text-ink">

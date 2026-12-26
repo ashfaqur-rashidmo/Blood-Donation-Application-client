@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Range = "daily" | "weekly" | "monthly";
 type Point = { label: string; count: number };
@@ -17,6 +17,7 @@ const PLOT_HEIGHT = 180;
 const MAX_BAR = 156;
 
 export default function DonationRequestsChart() {
+  const reduceMotion = useReducedMotion();
   const [range, setRange] = useState<Range>("daily");
   const [data, setData] = useState<Point[]>([]);
   const [total, setTotal] = useState(0);
@@ -96,7 +97,7 @@ export default function DonationRequestsChart() {
           {error}
         </p>
       ) : (
-        <div className={`mt-6 transition-opacity ${loading ? "opacity-50" : "opacity-100"}`}>
+        <div className={`mt-6 transition-opacity motion-reduce:transition-none ${loading ? "opacity-50" : "opacity-100"}`}>
           {/* Grid + y-axis ticks */}
           <div
             className="pointer-events-none relative"
@@ -115,9 +116,10 @@ export default function DonationRequestsChart() {
 
             {/* Bars */}
             <motion.div
+              data-motion-chart-plot=""
               className="relative flex h-full items-end gap-2 pl-7"
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.01 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
               {data.map((point) => (
                 <div
@@ -132,7 +134,7 @@ export default function DonationRequestsChart() {
                     {point.count}
                   </span>
                   <div
-                    className="w-full max-w-[42px] rounded-t-md bg-brand transition-[height,background-color] duration-500 ease-out group-hover:bg-brand-dark"
+                    className="w-full max-w-[42px] rounded-t-md bg-brand transition-[height,background-color] duration-500 ease-out group-hover:bg-brand-dark motion-reduce:transition-none"
                     style={{
                       height:
                         point.count === 0

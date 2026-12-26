@@ -147,7 +147,7 @@ const [loading, setLoading] = useState(false);
           </p>
 
           <form
-            className="mt-8 rounded-xl border border-line bg-card p-6 sm:p-10"
+            className="mt-8 rounded-xl border border-line bg-card p-6 sm:p-10 motion-safe:animate-in motion-safe:fade-in-85 motion-safe:slide-in-from-bottom-1 motion-safe:[animation-duration:275ms]"
             onSubmit={handleRegister}
           >
             {/* Avatar */}

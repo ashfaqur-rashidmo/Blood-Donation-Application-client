@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Dialog } from "@base-ui/react/dialog";
 import { toast } from "sonner";
 import { formatDate, formatTime } from "@/lib/format";
 import {
@@ -91,6 +92,9 @@ export default function RequestDetails({
   const [donateOpen, setDonateOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [actionError, setActionError] = useState("");
+  const donateTriggerRef = useRef<HTMLButtonElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -151,6 +155,7 @@ export default function RequestDetails({
     request?.status === "pending" && request.requester?.userId !== viewer.id;
 
   return (
+    <Dialog.Root open={donateOpen} onOpenChange={setDonateOpen} disablePointerDismissal>
     <div className="mx-auto w-full max-w-[720px]">
       {backHref && (
         <Link
@@ -179,7 +184,7 @@ export default function RequestDetails({
                 <span className="inline-flex h-6 items-center rounded-full bg-[#FFEDEC] px-2.5 text-xs font-semibold text-brand">
                   {request.bloodGroup}
                 </span>
-                <h1 className="text-xl leading-7 font-bold text-ink">
+                <h1 ref={headingRef} tabIndex={-1} className="text-xl leading-7 font-bold text-ink">
                   {request.recipientName}
                 </h1>
                 <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] leading-4 font-semibold ${statusStyles[request.status] ?? statusStyles.pending}`}>
@@ -192,14 +197,14 @@ export default function RequestDetails({
             </div>
 
             {canDonate && (
-              <button
+              <Dialog.Trigger
+                ref={donateTriggerRef}
                 type="button"
-                onClick={() => setDonateOpen(true)}
                 className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-dark"
               >
                 <HandHeart className="h-4 w-4" aria-hidden="true" />
                 Donate Now
-              </button>
+              </Dialog.Trigger>
             )}
           </div>
 
@@ -272,21 +277,20 @@ export default function RequestDetails({
       )}
 
       {/* Donate confirmation modal */}
-      {donateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-5">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="donate-title"
-            className="w-full max-w-[400px] rounded-xl bg-card p-6 shadow-xl"
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none" />
+          <Dialog.Popup
+            initialFocus={cancelRef}
+            finalFocus={() => donateTriggerRef.current ?? headingRef.current}
+            className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl bg-card p-6 shadow-xl transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none"
           >
-            <h2 id="donate-title" className="text-base font-semibold text-ink">
+            <Dialog.Title className="text-base font-semibold text-ink">
               Confirm Donation
-            </h2>
-            <p className="mt-1 text-sm leading-5 text-subtle">
+            </Dialog.Title>
+            <Dialog.Description className="mt-1 text-sm leading-5 text-subtle">
               You will be registered as the donor and the request moves to In
               Progress.
-            </p>
+            </Dialog.Description>
 
             <div className="mt-4 space-y-4">
               <label className="block text-[13px] leading-4 font-medium text-ink">
@@ -316,13 +320,13 @@ export default function RequestDetails({
             )}
 
             <div className="mt-5 flex justify-end gap-3">
-              <button
+              <Dialog.Close
+                ref={cancelRef}
                 type="button"
-                onClick={() => setDonateOpen(false)}
                 className="h-9 rounded-md border border-line bg-card px-4 text-[13px] font-medium text-ink hover:bg-paper"
               >
                 Cancel
-              </button>
+              </Dialog.Close>
               <button
                 type="button"
                 onClick={confirmDonation}
@@ -332,9 +336,9 @@ export default function RequestDetails({
                 {submitting ? "Confirming..." : "Confirm Donation"}
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </Dialog.Popup>
+        </Dialog.Portal>
     </div>
+    </Dialog.Root>
   );
 }

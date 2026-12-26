@@ -154,3 +154,55 @@
     @apply font-sans;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep content visible even before hydration or if a reveal is interrupted. */
+  [data-motion-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  /* These staggered cards can also have hidden server-rendered styles. */
+  section[aria-labelledby="why-bloodlink"] .grid > div[style],
+  section[aria-labelledby="how-bloodlink-works"] ol > li {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  [data-motion-chart-plot] {
+    transform: none !important;
+    scale: none !important;
+  }
+
+  /* Keep overlay lifecycle transitions so dismissal still completes normally. */
+  [data-slot="sheet-overlay"],
+  [data-slot="sheet-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="tooltip-content"] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-slot="sheet-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="tooltip-content"] {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  [data-slot^="sidebar-"],
+  [data-slot="sidebar"] {
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-slot="button"]:active,
+  [class~="active:translate-y-px"]:active {
+    translate: none !important;
+  }
+}

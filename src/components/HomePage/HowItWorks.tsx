@@ -1,7 +1,7 @@
 "use client";
 
 import { Hospital, Search, UserPlus, type LucideIcon } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 type Step = {
   step: string;
@@ -34,7 +34,22 @@ const steps: Step[] = [
   },
 ];
 
+const stepsVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07 } },
+};
+
+const stepVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: "easeOut" as const },
+  },
+};
+
 export default function HowItWorks() {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       aria-labelledby="how-bloodlink-works"
@@ -53,13 +68,18 @@ export default function HowItWorks() {
 
       <motion.ol
         className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3"
+        variants={stepsVariants}
+        initial={reduceMotion ? false : "hidden"}
+        whileInView={reduceMotion ? undefined : "visible"}
+        viewport={{ once: true, amount: 0.2 }}
       >
         {steps.map((step) => (
           <motion.li
             key={step.step}
+            variants={stepVariants}
             className="rounded-[10px] border border-line bg-card p-5"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={reduceMotion ? undefined : { scale: 1.005 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.995 }}
           >
             <div className="flex items-center justify-between">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFEDEC]">
